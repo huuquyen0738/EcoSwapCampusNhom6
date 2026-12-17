@@ -1,0 +1,2970 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EcoSwap Campus • Đại học Huế — Sàn Trao Đổi & Ký Gửi Sinh Viên</title>
+
+  <!-- Favicon đồng bộ theo mẫu logo mới sáng tươi -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='26' fill='%23ffffff'/%3E%3Cpath d='M60 14L100 30L60 46L20 30Z' fill='%23154C96' stroke='%23ffffff' stroke-width='2'/%3E%3Cpath d='M36 37Q60 52 84 37L82 47Q60 58 38 47Z' fill='%231D63B8'/%3E%3Cpath d='M30 84C14 84 14 58 32 58C45 58 53 68 60 76C67 84 75 94 88 94C106 94 106 68 88 68' fill='none' stroke='%23154C96' stroke-width='10' stroke-linecap='round'/%3E%3Cpath d='M90 66C106 66 106 92 88 92C75 92 67 82 60 74C53 66 45 56 32 56' fill='none' stroke='%2316A34A' stroke-width='10' stroke-linecap='round'/%3E%3Cpath d='M36 60L52 60L47 52M47 68L52 60' stroke='%23FBBF24' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='98' cy='46' r='3' fill='%23F59E0B'/%3E%3C/svg%3E" />
+
+  <!-- Phông chữ hỗ trợ tiếng Việt hiện đại -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Thư viện Tailwind CSS, Lucide Icons và QRCode -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+  <!-- Cấu hình Design Tokens đồng bộ theo bảng màu logo sáng tươi (60-30-10) -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brandBlue: '#154C96',       /* Xanh dương hoàng gia từ chữ EcoSwap & mũ tốt nghiệp */
+            brandBlueDark: '#0E366D',   /* Tông xanh nhấn đậm khi hover / độ tương phản cao */
+            brandBlueLight: '#2170CC',  /* Xanh lam sáng nổi bật */
+            skySoft: '#ECF4FF',         /* Nền xanh biển dịu */
+            ecoGreen: '#16A34A',        /* Xanh lá tươi từ chữ Campus & lá trao đổi */
+            ecoGreenDark: '#12803A',    /* Xanh lá đậm khi hover */
+            ecoSoft: '#E9FBF0',         /* Nền xanh ngọc dịu */
+            brandGold: '#F59E0B',       /* Vàng cam nắng từ dấu chấm & mũi tên */
+            brandGoldBright: '#FBBF24', /* Vàng sáng điểm nhấn */
+            goldSoft: '#FFF8E6',        /* Nền vàng nhạt */
+            surface: '#F4F9FF'          /* Nền tổng thể sáng mát */
+          },
+          fontFamily: {
+            sans: ['"Be Vietnam Pro"', 'system-ui', 'sans-serif'],
+            display: ['"Plus Jakarta Sans"', '"Be Vietnam Pro"', 'sans-serif']
+          },
+          boxShadow: {
+            soft: '0 8px 28px -8px rgba(21, 76, 150, 0.12)',
+            card: '0 10px 30px -10px rgba(21, 76, 150, 0.10)',
+            modal: '0 24px 60px -14px rgba(14, 54, 109, 0.30)',
+            glowBlue: '0 10px 26px -6px rgba(21, 76, 150, 0.32)',
+            glowGreen: '0 10px 26px -6px rgba(22, 163, 74, 0.32)'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Thiết lập chung & Khóa nền sáng tươi kết hợp họa tiết mua bán sinh viên */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+      color: #1E293B;
+      background-color: #F4F9FF;
+      /* Hình nền vector chủ đề Mua bán & Trao đổi Sinh viên đồng bộ 3 tông màu logo */
+      background-image:
+        radial-gradient(circle at 8% 12%, rgba(33, 112, 204, 0.08) 0%, transparent 40%),
+        radial-gradient(circle at 92% 18%, rgba(22, 163, 74, 0.08) 0%, transparent 38%),
+        radial-gradient(circle at 50% 85%, rgba(245, 158, 11, 0.06) 0%, transparent 45%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cg fill='none' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3C!-- Túi mua sắm xanh dương --%3E%3Cg transform='translate(20, 22)' stroke='%23154C96' opacity='0.09'%3E%3Cpath d='M5 10h24l-2 20H7L5 10z'/%3E%3Cpath d='M11 10V7a6 6 0 0 1 12 0v3'/%3E%3Ccircle cx='12' cy='19' r='1.5'/%3E%3Ccircle cx='22' cy='19' r='1.5'/%3E%3C/g%3E%3C!-- Mũi tên trao đổi EcoSwap xanh lá --%3E%3Cg transform='translate(115, 24)' stroke='%2316A34A' opacity='0.10'%3E%3Cpath d='M4 12a11 11 0 0 1 19-6l3 3'/%3E%3Cpath d='M26 3v6h-6'/%3E%3Cpath d='M26 20a11 11 0 0 1-19 6l-3-3'/%3E%3Cpath d='M4 29v-6h6'/%3E%3C/g%3E%3C!-- Thẻ giảm giá vàng cam --%3E%3Cg transform='translate(166, 98) rotate(14)' stroke='%23F59E0B' opacity='0.13'%3E%3Cpath d='M3 3h13l12 12-11 11L5 14V3z'/%3E%3Ccircle cx='9' cy='9' r='2'/%3E%3C/g%3E%3C!-- Hộp ký gửi KTX --%3E%3Cg transform='translate(72, 110)' stroke='%23154C96' opacity='0.08'%3E%3Cpath d='M16 2L30 9v15L16 31 2 24V9l14-7z'/%3E%3Cpath d='M2 9l14 7 14-7'/%3E%3Cpath d='M16 16v15'/%3E%3C/g%3E%3C!-- Chồng sách giáo trình --%3E%3Cg transform='translate(20, 148)' stroke='%2316A34A' opacity='0.09'%3E%3Crect x='2' y='4' width='26' height='7' rx='2'/%3E%3Crect x='5' y='13' width='26' height='7' rx='2'/%3E%3Crect x='1' y='22' width='24' height='7' rx='2'/%3E%3C/g%3E%3C!-- Gian hàng sinh viên mini --%3E%3Cg transform='translate(142, 168)' stroke='%23154C96' opacity='0.08'%3E%3Cpath d='M4 12h30v17H4z'/%3E%3Cpath d='M1 12l4-8h28l4 8a4.5 4.5 0 0 1-9 0 4.5 4.5 0 0 1-9 0 4.5 4.5 0 0 1-9 0 4.5 4.5 0 0 1-9 0z'/%3E%3Crect x='14' y='19' width='10' height='10'/%3E%3C/g%3E%3C!-- Đồng xu / chấm sao --%3E%3Ccircle cx='88' cy='58' r='5' stroke='%23F59E0B' opacity='0.11'/%3E%3Ccircle cx='188' cy='52' r='2.5' fill='%2316A34A' opacity='0.09'/%3E%3Ccircle cx='106' cy='186' r='3' fill='%23F59E0B' opacity='0.12'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: auto, auto, auto, 220px 220px;
+      overflow-x: hidden;
+    }
+
+    /* Glass panel cho thanh điều hướng & khối nội dung */
+    .glass-surface {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    /* Hoạt ảnh trượt xuất hiện mượt mà */
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ===== HIỆU ỨNG CHÀO MỪNG KHI VÀO WEB (Tông sáng rực rỡ theo logo mới) ===== */
+    #welcome-overlay {
+      background-color: #FFFFFF;
+      background-image:
+        radial-gradient(circle at 18% 22%, rgba(33, 112, 204, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 82% 25%, rgba(22, 163, 74, 0.14) 0%, transparent 44%),
+        radial-gradient(circle at 50% 82%, rgba(251, 191, 36, 0.16) 0%, transparent 42%),
+        linear-gradient(155deg, #F0F7FF 0%, #FFFFFF 48%, #EEFCF2 100%);
+      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.6s ease;
+    }
+    #welcome-overlay.welcome-exit {
+      opacity: 0;
+      transform: scale(1.04);
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    @keyframes welcomePop {
+      0% { opacity: 0; transform: scale(0.76) translateY(18px); }
+      65% { opacity: 1; transform: scale(1.04) translateY(-2px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    @keyframes welcomeFadeUp {
+      0% { opacity: 0; transform: translateY(18px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes welcomeProgress {
+      0% { width: 0%; }
+      100% { width: 100%; }
+    }
+    @keyframes welcomeFloat {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-10px) rotate(6deg); }
+    }
+    @keyframes welcomePulseRing {
+      0% { transform: scale(0.92); opacity: 0.7; }
+      75% { transform: scale(1.22); opacity: 0; }
+      100% { transform: scale(1.22); opacity: 0; }
+    }
+    @keyframes sparkleTwinkle {
+      0%, 100% { opacity: 0.55; transform: scale(0.92); }
+      50% { opacity: 1; transform: scale(1.1); }
+    }
+
+    .welcome-logo-anim {
+      animation: welcomePop 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .welcome-stagger-1 {
+      opacity: 0;
+      animation: welcomeFadeUp 0.6s ease 0.18s forwards;
+    }
+    .welcome-stagger-2 {
+      opacity: 0;
+      animation: welcomeFadeUp 0.6s ease 0.38s forwards;
+    }
+    .welcome-stagger-3 {
+      opacity: 0;
+      animation: welcomeFadeUp 0.6s ease 0.55s forwards;
+    }
+    .welcome-progress-bar {
+      animation: welcomeProgress 3.2s linear forwards;
+    }
+    .welcome-float-slow {
+      animation: welcomeFloat 4.2s ease-in-out infinite;
+    }
+    .welcome-pulse-ring {
+      animation: welcomePulseRing 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+    .sparkle-anim {
+      animation: sparkleTwinkle 2.2s ease-in-out infinite;
+      transform-origin: center;
+    }
+
+    /* Thanh cuộn đẹp mắt cho drawer & modal */
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #EEF5FC;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #BDD0E8;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #92B2D8;
+    }
+
+    /* Nút lọc & tab hoạt động mượt */
+    .filter-pill-active {
+      background: linear-gradient(135deg, #154C96 0%, #1F68C1 100%);
+      color: #FFFFFF;
+      box-shadow: 0 8px 18px -6px rgba(21, 76, 150, 0.35);
+      border-color: transparent;
+    }
+
+    /* Gradient chữ thương hiệu */
+    .text-gradient-logo {
+      background: linear-gradient(90deg, #154C96 0%, #1E74C6 52%, #16A34A 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+  </style>
+</head>
+<body class="selection:bg-amber-100 selection:text-brandBlueDark">
+
+  <!--
+    SVG SPRITE CHỨA ĐỒ HỌA LOGO CHÍNH THỨC (Tái tạo sắc nét mẫu logo sáng tươi mới)
+    Không dùng display:none để giữ hoạt động của linearGradient trong mọi trình duyệt.
+  -->
+  <svg width="1" height="1" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;overflow:hidden;" aria-hidden="true" focusable="false">
+    <defs>
+      <!-- Gradient xanh dương mũ tốt nghiệp & vòng lặp trái -->
+      <linearGradient id="esCapTopGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#2268BD" />
+        <stop offset="100%" stop-color="#114084" />
+      </linearGradient>
+      <linearGradient id="esCapBaseGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#1E65BC" />
+        <stop offset="55%" stop-color="#154C96" />
+        <stop offset="100%" stop-color="#0D346C" />
+      </linearGradient>
+      <!-- Gradient vòng lặp trái (Xanh dương hoàng gia) -->
+      <linearGradient id="esLeftLoopGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#1F64BA" />
+        <stop offset="100%" stop-color="#0E3874" />
+      </linearGradient>
+      <!-- Gradient xanh ngọc lá cây (tươi sáng) -->
+      <linearGradient id="esLeafGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#12803E" />
+        <stop offset="52%" stop-color="#16A34A" />
+        <stop offset="100%" stop-color="#34D369" />
+      </linearGradient>
+      <!-- Gradient mũi tên vàng nắng nổi bật -->
+      <linearGradient id="esGoldArrowGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#FDE047" />
+        <stop offset="48%" stop-color="#FBBF24" />
+        <stop offset="100%" stop-color="#F59E0B" />
+      </linearGradient>
+    </defs>
+
+    <!-- Biểu tượng Logo EcoSwap Campus (Mũ tốt nghiệp + Vòng vô cực lá xanh + Mũi tên vàng + Tia sáng) -->
+    <symbol id="ecoswap-logo-mark" viewBox="0 0 140 112">
+      <!-- Lá mầm nhỏ bay nhẹ góc trên trái -->
+      <g transform="translate(22, 41) rotate(-20)">
+        <path d="M0 10C1 2 10 0 18 0C17 9 9 14 0 10Z" fill="#22C55E" />
+        <path d="M1 10Q8 5 16 1" stroke="#DCFCE7" stroke-width="1.3" stroke-linecap="round" fill="none" />
+      </g>
+
+      <!-- Mũ tốt nghiệp xanh dương sáng với đường viền trắng nổi bật -->
+      <g>
+        <!-- Phần chân mũ -->
+        <path d="M44 33 L44 43 Q70 55 96 43 L96 33 Z" fill="url(#esCapBaseGrad)" stroke="#0E366D" stroke-width="2" stroke-linejoin="round" />
+        <!-- Mảng sáng trên chân mũ tạo khối 3D -->
+        <path d="M49 36 L49 42.5 Q59 48 68 48.8 L68 38.5 Z" fill="#2B75CC" opacity="0.55" />
+        <!-- Viền trắng cong tách giữa mặt mũ và chân mũ -->
+        <path d="M44 36 Q70 46 96 36" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" />
+        <!-- Mặt kim cương mũ tốt nghiệp -->
+        <path d="M70 7 L115 24 L70 40 L25 24 Z" fill="url(#esCapTopGrad)" stroke="#0E366D" stroke-width="2.3" stroke-linejoin="round" />
+        <!-- Viền trắng trong mặt mũ giống thiết kế mẫu -->
+        <path d="M70 11 L107.5 24 L70 36.8 L32.5 24 Z" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round" opacity="0.95" />
+        <!-- Nút đỉnh mũ & dây tua trắng -->
+        <ellipse cx="70" cy="23.5" rx="4.2" ry="2.4" fill="#1D63B8" stroke="#FFFFFF" stroke-width="1.7" />
+        <path d="M73 23.5 Q90 25 99 30 L99 42" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+        <!-- Đầu tua rua xanh dương -->
+        <circle cx="99" cy="43.5" r="2.6" fill="#0E366D" />
+        <path d="M96.8 45 L101.2 45 L103 52.5 Q99 54 95 52.5 Z" fill="#154C96" />
+      </g>
+
+      <!-- Vòng lặp vô cực + lá xanh + 2 mũi tên vàng rực -->
+      <g>
+        <!-- Nền vòng trái xanh dương đậm dần -->
+        <path d="M68 78 C58 91 44 97 32 95 C15 92 14 63 34 57 C45 54 55 58 63 66" fill="none" stroke="url(#esLeftLoopGrad)" stroke-width="11.5" stroke-linecap="round" />
+        <!-- Ruy băng xanh lá uốn dọc cạnh dưới vòng trái -->
+        <path d="M23 79 C24 91 39 98 54 88 C62 82 69 72 79 64" fill="none" stroke="url(#esLeafGrad)" stroke-width="10.5" stroke-linecap="round" />
+        <!-- Viền ngoài nhẹ tăng sắc nét cho vòng trái -->
+        <path d="M25 84 C29 94 45 97 58 87" fill="none" stroke="#0F7A38" stroke-width="1.6" stroke-linecap="round" opacity="0.6" />
+
+        <!-- Mũi tên vàng vòng trên trái -->
+        <path d="M26 70 C30 57 45 54 59 61" fill="none" stroke="#0E366D" stroke-width="9.5" stroke-linecap="round" />
+        <path d="M26 70 C30 57 45 54 59 61" fill="none" stroke="url(#esGoldArrowGrad)" stroke-width="6.2" stroke-linecap="round" />
+        <path d="M53 52 L66 63 L50 68 Z" fill="url(#esGoldArrowGrad)" stroke="#0E366D" stroke-width="2" stroke-linejoin="round" />
+
+        <!-- Vòng phải xanh lá uốn lên thành chiếc lá tươi -->
+        <path d="M76 66 C87 56 105 55 113 67 C120 79 112 96 93 95 C83 94 74 88 67 80" fill="none" stroke="url(#esLeafGrad)" stroke-width="11.5" stroke-linecap="round" />
+
+        <!-- Chiếc lá xanh lớn nổi bật ở cánh phải -->
+        <path d="M75 73 C77 56 96 49 114 54 C111 72 94 82 75 73 Z" fill="url(#esLeafGrad)" stroke="#12803E" stroke-width="2" stroke-linejoin="round" />
+        <!-- Gân lá xanh non sáng -->
+        <path d="M79 71 C91 63 101 59 110 56" fill="none" stroke="#BBF7D0" stroke-width="2.1" stroke-linecap="round" />
+        <path d="M89 64 C90 61 91 58 93 56" fill="none" stroke="#DCFCE7" stroke-width="1.3" stroke-linecap="round" />
+
+        <!-- Mũi tên vàng vòng dưới phải -->
+        <path d="M111 79 C106 92 92 95 79 88" fill="none" stroke="#12803E" stroke-width="9.5" stroke-linecap="round" />
+        <path d="M111 79 C106 92 92 95 79 88" fill="none" stroke="url(#esGoldArrowGrad)" stroke-width="6.2" stroke-linecap="round" />
+        <path d="M85 96 L71 84 L87 79 Z" fill="url(#esGoldArrowGrad)" stroke="#12803E" stroke-width="2" stroke-linejoin="round" />
+
+        <!-- Tia sáng vàng rực góc trên phải chiếc lá -->
+        <g stroke="#FBBF24" stroke-width="2.8" stroke-linecap="round">
+          <line x1="114" y1="45" x2="117" y2="39" />
+          <line x1="120" y1="50" x2="127" y2="46" />
+          <line x1="122" y1="58" x2="129" y2="59" />
+          <line x1="108" y1="42" x2="108" y2="37" />
+        </g>
+      </g>
+    </symbol>
+  </svg>
+
+  <!-- ================= HIỆU ỨNG CHÀO MỪNG KHI VÀO WEB (NỀN SÁNG RỰC RỠ) ================= -->
+  <div id="welcome-overlay" onclick="if(event.target===this) dismissWelcomeOverlay()" class="fixed inset-0 z-[100] flex items-center justify-center p-6 overflow-hidden" role="dialog" aria-modal="true" aria-label="Chào mừng đến với EcoSwap Campus">
+    <!-- Biểu tượng trao đổi sinh viên bay nhẹ nhàng -->
+    <div class="pointer-events-none absolute inset-0 overflow-hidden opacity-35" aria-hidden="true">
+      <div class="welcome-float-slow absolute top-[12%] left-[9%] text-3xl sm:text-4xl">📚</div>
+      <div class="welcome-float-slow absolute top-[18%] right-[12%] text-3xl sm:text-4xl" style="animation-delay: 0.7s;">🛍️</div>
+      <div class="welcome-float-slow absolute bottom-[16%] left-[12%] text-3xl sm:text-4xl" style="animation-delay: 1.3s;">♻️</div>
+      <div class="welcome-float-slow absolute bottom-[18%] right-[10%] text-3xl sm:text-4xl" style="animation-delay: 0.4s;">🎓</div>
+    </div>
+
+    <div class="relative z-10 max-w-lg w-full text-center space-y-5">
+      <!-- Logo chính thức sáng nổi bật kèm vòng sáng lan tỏa -->
+      <div class="relative inline-flex items-center justify-center welcome-logo-anim">
+        <span class="welcome-pulse-ring absolute inset-0 rounded-[2rem] border-2 border-brandGoldBright/70"></span>
+        <div class="bg-white rounded-[2rem] px-7 py-5 border border-sky-100 shadow-modal flex flex-col items-center">
+          <svg class="w-28 h-24 sm:w-32 sm:h-28 drop-shadow-sm" aria-hidden="true">
+            <use href="#ecoswap-logo-mark" />
+          </svg>
+          <div class="font-display font-extrabold text-3xl sm:text-[34px] tracking-tight text-brandBlue leading-none -mt-1">
+            EcoSwap
+          </div>
+          <div class="flex items-center justify-center gap-2 mt-1 text-base sm:text-lg font-display font-bold text-ecoGreen leading-none">
+            <span class="w-2 h-2 rounded-full bg-brandGold"></span>
+            <span>Campus</span>
+            <span class="w-2 h-2 rounded-full bg-brandGold"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Thông điệp chào mừng -->
+      <div class="space-y-2 welcome-stagger-1">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-skySoft border border-sky-200 text-[11px] font-bold tracking-wide text-brandBlue">
+          <span class="w-2 h-2 rounded-full bg-ecoGreen"></span>
+          <span>CỔNG TRAO ĐỔI & KÝ GỬI • ĐẠI HỌC HUẾ</span>
+        </div>
+        <p class="text-sm sm:text-base text-slate-600 max-w-md mx-auto leading-relaxed">
+          Mua bán đồ dùng đã kiểm định dành riêng cho <strong class="text-brandBlue">4 cụm KTX Đại học Huế</strong> — Tiết kiệm <strong class="text-ecoGreen">50–70%</strong>, an toàn hai chiều.
+        </p>
+      </div>
+
+      <!-- 3 điểm nhấn ngắn gọn -->
+      <div class="grid grid-cols-3 gap-2.5 max-w-md mx-auto text-[11px] welcome-stagger-2">
+        <div class="px-2.5 py-2.5 rounded-2xl bg-white/90 border border-sky-100 shadow-soft">
+          <div class="font-display font-extrabold text-brandBlue text-sm">100%</div>
+          <div class="text-slate-500 mt-0.5">Xác thực MSSV</div>
+        </div>
+        <div class="px-2.5 py-2.5 rounded-2xl bg-white/90 border border-emerald-100 shadow-soft">
+          <div class="font-display font-extrabold text-ecoGreen text-sm">~2 giờ</div>
+          <div class="text-slate-500 mt-0.5">Giao tận KTX</div>
+        </div>
+        <div class="px-2.5 py-2.5 rounded-2xl bg-white/90 border border-amber-100 shadow-soft">
+          <div class="font-display font-extrabold text-brandGold text-sm">Escrow</div>
+          <div class="text-slate-500 mt-0.5">Bảo vệ 2 chiều</div>
+        </div>
+      </div>
+
+      <!-- Nút vào ngay + thanh tiến trình tự đóng -->
+      <div class="space-y-3 pt-1 welcome-stagger-3">
+        <button type="button" onclick="dismissWelcomeOverlay()" class="px-7 py-3 rounded-xl bg-gradient-to-r from-brandBlue to-ecoGreen hover:opacity-95 text-white font-bold text-sm inline-flex items-center gap-2 shadow-glowBlue transition-transform hover:scale-105 cursor-pointer">
+          <span>Bắt đầu khám phá</span>
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </button>
+        <div class="max-w-[230px] mx-auto space-y-1.5">
+          <div class="h-1.5 w-full rounded-full bg-slate-200/80 overflow-hidden">
+            <div class="h-full bg-gradient-to-r from-brandBlue via-ecoGreen to-brandGoldBright welcome-progress-bar"></div>
+          </div>
+          <p class="text-[11px] text-slate-500">Tự động vào Sàn sau giây lát...</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION CONTAINER -->
+  <div id="toast-container" class="fixed top-20 right-4 z-[95] flex flex-col gap-2 max-w-sm w-full pointer-events-none"></div>
+
+  <!-- ================= HEADER / THANH ĐIỀU HƯỚNG ================= -->
+  <header class="sticky top-0 z-40 glass-surface border-b border-sky-100/90 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-[72px] flex items-center justify-between gap-3">
+      <!-- Khối Logo chính thức ở thanh menu -->
+      <a href="#top" class="flex items-center gap-2.5 shrink-0 group focus:outline-none">
+        <div class="w-12 h-11 rounded-2xl bg-white border border-sky-100 shadow-sm flex items-center justify-center p-0.5 transition-transform group-hover:scale-105">
+          <svg class="w-full h-full" aria-hidden="true">
+            <use href="#ecoswap-logo-mark" />
+          </svg>
+        </div>
+        <div class="leading-none">
+          <div class="font-display font-extrabold text-[19px] tracking-tight text-brandBlue">
+            EcoSwap
+          </div>
+          <div class="flex items-center gap-1 mt-0.5 text-[11px] font-display font-bold text-ecoGreen">
+            <span class="w-1.5 h-1.5 rounded-full bg-brandGold"></span>
+            <span>Campus</span>
+            <span class="w-1.5 h-1.5 rounded-full bg-brandGold"></span>
+            <span class="text-slate-400 font-sans font-medium ml-0.5 hidden sm:inline">• ĐH Huế</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Liên kết điều hướng (Desktop) -->
+      <nav class="hidden lg:flex items-center gap-1 text-[13px] font-semibold text-slate-600">
+        <a href="#danh-muc-hang-hoa" class="px-3 py-2 rounded-xl hover:bg-skySoft hover:text-brandBlue transition-colors">Sàn trao đổi</a>
+        <a href="#dang-ky-gui" class="px-3 py-2 rounded-xl hover:bg-ecoSoft hover:text-ecoGreen transition-colors">Đăng ký gửi</a>
+        <a href="#quy-trinh-ktx" class="px-3 py-2 rounded-xl hover:bg-skySoft hover:text-brandBlue transition-colors">Quy trình KTX</a>
+        <a href="#dieu-khoan-bao-ve" class="px-3 py-2 rounded-xl hover:bg-skySoft hover:text-brandBlue transition-colors">Điều khoản</a>
+        <a href="#bao-loi-lien-he" class="px-3 py-2 rounded-xl hover:bg-skySoft hover:text-brandBlue transition-colors">CTV & Hỗ trợ</a>
+      </nav>
+
+      <!-- Cụm nút hành động bên phải -->
+      <div class="flex items-center gap-2">
+        <!-- Nút QR & Tải file web -->
+        <button type="button" onclick="openShareModal()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-ecoSoft hover:bg-emerald-100 text-ecoGreenDark border border-emerald-200 text-xs font-bold transition-colors cursor-pointer" title="Lấy mã QR & Tải tệp index.html">
+          <i data-lucide="qr-code" class="w-4 h-4"></i>
+          <span class="hidden sm:inline">QR & Link</span>
+        </button>
+
+        <!-- Nút Đăng nhập / Hồ sơ SV -->
+        <div id="auth-header-slot">
+          <button type="button" onclick="openAuthModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-goldSoft hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-bold transition-colors cursor-pointer">
+            <i data-lucide="user-check" class="w-4 h-4"></i>
+            <span class="hidden sm:inline">Đăng nhập SV</span>
+          </button>
+        </div>
+
+        <!-- Nút Giỏ hàng KTX -->
+        <button type="button" onclick="toggleCartDrawer(true)" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-brandBlue hover:bg-brandBlueDark text-white text-xs font-bold shadow-glowBlue transition-colors cursor-pointer">
+          <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+          <span class="hidden md:inline">Giỏ KTX</span>
+          <span id="cart-badge-count" class="ml-0.5 px-1.5 py-0.5 rounded-full bg-brandGoldBright text-brandBlueDark text-[10px] font-extrabold leading-none">0</span>
+        </button>
+
+        <!-- Nút Menu Mobile -->
+        <button type="button" onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-skySoft cursor-pointer" aria-label="Mở menu">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menu Mobile xổ xuống -->
+    <div id="mobile-menu" class="hidden lg:hidden border-t border-sky-100 bg-white/95 px-4 py-3 space-y-1 text-sm font-semibold text-slate-700">
+      <a href="#danh-muc-hang-hoa" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl hover:bg-skySoft hover:text-brandBlue">🛒 Sàn trao đổi</a>
+      <a href="#dang-ky-gui" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl hover:bg-ecoSoft hover:text-ecoGreen">📦 Đăng ký gửi đồ</a>
+      <a href="#quy-trinh-ktx" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl hover:bg-skySoft hover:text-brandBlue">🚚 Quy trình KTX 3 bước</a>
+      <a href="#dieu-khoan-bao-ve" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl hover:bg-skySoft hover:text-brandBlue">🛡️ Điều khoản & Bảo vệ</a>
+      <a href="#bao-loi-lien-he" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl hover:bg-skySoft hover:text-brandBlue">💬 CTV & Báo lỗi</a>
+    </div>
+  </header>
+
+  <!-- ================= HERO SECTION (BỐ CỤC TỐI GIẢN, ĐỒNG BỘ LOGO SÁNG TƯƠI) ================= -->
+  <section id="top" class="relative pt-8 pb-12 sm:pt-12 sm:pb-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+        <!-- Cột trái: Thông điệp chính & CTA -->
+        <div class="lg:col-span-7 space-y-6 reveal">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-sky-200 shadow-soft text-xs font-bold text-brandBlue">
+            <span class="w-2 h-2 rounded-full bg-ecoGreen animate-pulse"></span>
+            <span>Dành riêng cho Sinh viên 4 cụm KTX Đại học Huế</span>
+          </div>
+
+          <h1 class="font-display font-extrabold text-3xl sm:text-5xl text-brandBlueDark leading-[1.14] tracking-tight">
+            Trao đổi thông minh, <br class="hidden sm:inline" />
+            <span class="text-gradient-logo">sống xanh chuẩn sinh viên</span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-slate-600 max-w-2xl leading-relaxed">
+            Sàn mua bán & ký gửi giáo trình, đồ gia dụng phòng trọ được <strong class="text-brandBlue">CTV trực tại KTX kiểm định 100%</strong>. Minh bạch giá, thương lượng trực tiếp và bảo vệ tiền an toàn qua <strong class="text-ecoGreen">Ví Escrow</strong>.
+          </p>
+
+          <!-- Cụm nút CTA nổi bật -->
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <a href="#danh-muc-hang-hoa" class="px-6 py-3.5 rounded-2xl bg-brandBlue hover:bg-brandBlueDark text-white font-bold text-sm shadow-glowBlue transition-all hover:-translate-y-0.5 inline-flex items-center gap-2">
+              <i data-lucide="compass" class="w-4 h-4"></i>
+              <span>Khám phá Sàn ngay</span>
+            </a>
+            <a href="#dang-ky-gui" class="px-6 py-3.5 rounded-2xl bg-ecoGreen hover:bg-ecoGreenDark text-white font-bold text-sm shadow-glowGreen transition-all hover:-translate-y-0.5 inline-flex items-center gap-2">
+              <i data-lucide="package-plus" class="w-4 h-4"></i>
+              <span>Đăng ký gửi đồ</span>
+            </a>
+            <button type="button" onclick="loginDemoAccount()" class="px-5 py-3.5 rounded-2xl bg-white hover:bg-goldSoft text-brandBlue border border-amber-300 font-bold text-sm shadow-soft transition-colors inline-flex items-center gap-2 cursor-pointer">
+              <span class="w-2 h-2 rounded-full bg-brandGold"></span>
+              <span>Vào nhanh Demo SV</span>
+            </button>
+          </div>
+
+          <!-- Dải bảo chứng ngắn gọn -->
+          <div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-semibold text-slate-500 pt-1">
+            <span class="inline-flex items-center gap-1.5"><i data-lucide="shield-check" class="w-4 h-4 text-ecoGreen"></i> Xác thực MSSV ĐH Huế</span>
+            <span class="inline-flex items-center gap-1.5"><i data-lucide="eye-off" class="w-4 h-4 text-brandBlue"></i> Tự ẩn SĐT chống lừa đảo</span>
+            <span class="inline-flex items-center gap-1.5"><i data-lucide="rotate-ccw" class="w-4 h-4 text-brandGold"></i> Đồng kiểm & hoàn tiền 48h</span>
+          </div>
+        </div>
+
+        <!-- Cột phải: Thẻ trưng bày Logo thương hiệu + Thẻ Demo QR nhanh -->
+        <div class="lg:col-span-5 reveal">
+          <div class="bg-white/95 rounded-[2rem] border border-sky-100 shadow-card p-6 sm:p-7 relative overflow-hidden">
+            <!-- Dải màu nhấn góc trên đồng bộ logo -->
+            <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-brandBlue via-ecoGreen to-brandGoldBright"></div>
+
+            <!-- Vòng trang trí sáng dịu -->
+            <div class="pointer-events-none absolute -top-10 -right-10 w-36 h-36 rounded-full bg-ecoSoft/70 blur-xl"></div>
+            <div class="pointer-events-none absolute -bottom-10 -left-10 w-36 h-36 rounded-full bg-skySoft/80 blur-xl"></div>
+
+            <div class="relative flex flex-col items-center text-center">
+              <!-- Logo lớn sắc nét trên nền trắng -->
+              <svg class="w-44 h-36 sm:w-52 sm:h-40 drop-shadow-sm" aria-label="Logo EcoSwap Campus">
+                <use href="#ecoswap-logo-mark" />
+              </svg>
+              <div class="font-display font-extrabold text-[34px] sm:text-[38px] tracking-tight text-brandBlue leading-none -mt-1">
+                EcoSwap
+              </div>
+              <div class="flex items-center justify-center gap-2.5 mt-1.5 text-xl font-display font-bold text-ecoGreen leading-none">
+                <span class="w-2.5 h-2.5 rounded-full bg-brandGold"></span>
+                <span>Campus</span>
+                <span class="w-2.5 h-2.5 rounded-full bg-brandGold"></span>
+              </div>
+
+              <p class="text-xs text-slate-500 mt-4 max-w-xs leading-relaxed">
+                Sẵn sàng demo trên lớp hoặc nộp đồ án — Quét mã để mở thẳng tài khoản <strong class="text-brandBlue">SV Demo</strong> trên điện thoại.
+              </p>
+
+              <!-- 3 thanh màu đại diện bảng màu logo -->
+              <div class="w-full grid grid-cols-3 gap-2 mt-5 text-[11px] font-bold">
+                <div class="py-2 rounded-xl bg-skySoft text-brandBlue border border-sky-100">Trường Bia</div>
+                <div class="py-2 rounded-xl bg-ecoSoft text-ecoGreen border border-emerald-100">Đống Đa</div>
+                <div class="py-2 rounded-xl bg-goldSoft text-amber-700 border border-amber-100">Tây Lộc · Ngô Quyền</div>
+              </div>
+
+              <button type="button" onclick="openShareModal()" class="mt-4 w-full py-2.5 rounded-xl bg-skySoft hover:bg-sky-100 text-brandBlue font-bold text-xs inline-flex items-center justify-center gap-2 transition-colors cursor-pointer">
+                <i data-lucide="qr-code" class="w-4 h-4"></i>
+                <span>Mở Mã QR Thuyết Trình & Tải file index.html</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dải 4 Số liệu lớn (Big Numbers) -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mt-10 reveal">
+        <div class="bg-white/92 rounded-2xl p-5 border border-sky-100 shadow-soft">
+          <div class="font-display font-extrabold text-2xl sm:text-3xl text-brandBlue">50–70%</div>
+          <div class="text-xs sm:text-sm font-semibold text-slate-600 mt-1">Tiết kiệm chi phí mua đồ so với mới</div>
+        </div>
+        <div class="bg-white/92 rounded-2xl p-5 border border-emerald-100 shadow-soft">
+          <div class="font-display font-extrabold text-2xl sm:text-3xl text-ecoGreen">~2 giờ</div>
+          <div class="text-xs sm:text-sm font-semibold text-slate-600 mt-1">CTV giao tận sảnh 4 cụm KTX Huế</div>
+        </div>
+        <div class="bg-white/92 rounded-2xl p-5 border border-amber-100 shadow-soft">
+          <div class="font-display font-extrabold text-2xl sm:text-3xl text-brandGold">5.000đ</div>
+          <div class="text-xs sm:text-sm font-semibold text-slate-600 mt-1">Phí giao KTX cố định siêu nhẹ</div>
+        </div>
+        <div class="bg-white/92 rounded-2xl p-5 border border-sky-100 shadow-soft">
+          <div class="font-display font-extrabold text-2xl sm:text-3xl text-brandBlue">100%</div>
+          <div class="text-xs sm:text-sm font-semibold text-slate-600 mt-1">Kiểm định minh bạch qua mã MSSV</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SÀN TRAO ĐỔI (MARKETPLACE) ================= -->
+  <section id="danh-muc-hang-hoa" class="py-12 sm:py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Tiêu đề khu vực -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6 reveal">
+        <div>
+          <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-ecoGreen">
+            <span class="w-1.5 h-1.5 rounded-full bg-brandGold"></span>
+            Sàn Giao Dịch Nội Bộ
+          </span>
+          <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-brandBlueDark mt-1">
+            Đồ dùng đã kiểm định quanh KTX
+          </h2>
+        </div>
+        <div class="text-xs sm:text-sm text-slate-500">
+          Hiển thị <strong id="product-count-label" class="text-brandBlue">8</strong> món sẵn sàng bàn giao
+        </div>
+      </div>
+
+      <!-- Thanh tìm kiếm & bộ lọc -->
+      <div class="bg-white/92 rounded-3xl p-4 sm:p-5 border border-sky-100 shadow-soft space-y-4 mb-7 reveal">
+        <div class="grid md:grid-cols-12 gap-3">
+          <div class="md:col-span-6 relative">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+            <input id="search-input" type="text" oninput="applyFilters()" placeholder="Tìm giáo trình, quạt đứng, đèn học, xe đạp..." class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-surface border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-brandBlue/25 focus:border-brandBlue" />
+          </div>
+          <div class="md:col-span-3">
+            <select id="ktx-filter" onchange="applyFilters()" class="w-full px-3.5 py-2.5 rounded-xl bg-surface border border-slate-200 text-sm font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-brandBlue/25">
+              <option value="all">📍 Tất cả 4 cụm KTX</option>
+              <option value="KTX Trường Bia">KTX Trường Bia</option>
+              <option value="KTX Đống Đa">KTX Đống Đa</option>
+              <option value="KTX Tây Lộc">KTX Tây Lộc</option>
+              <option value="KTX Ngô Quyền">KTX Ngô Quyền</option>
+            </select>
+          </div>
+          <div class="md:col-span-3">
+            <select id="sort-filter" onchange="applyFilters()" class="w-full px-3.5 py-2.5 rounded-xl bg-surface border border-slate-200 text-sm font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-brandBlue/25">
+              <option value="default">✨ Mới & đề xuất</option>
+              <option value="price-asc">💵 Giá thấp đến cao</option>
+              <option value="price-desc">💎 Giá cao đến thấp</option>
+              <option value="cond-desc">🌟 Độ mới cao nhất</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Nút lọc danh mục -->
+        <div class="flex flex-wrap gap-2">
+          <button type="button" data-cat="all" onclick="setCategoryFilter('all')" class="cat-pill filter-pill-active px-4 py-2 rounded-xl border border-slate-200 text-xs font-bold transition-all cursor-pointer">Tất cả</button>
+          <button type="button" data-cat="giao-trinh" onclick="setCategoryFilter('giao-trinh')" class="cat-pill px-4 py-2 rounded-xl bg-white hover:bg-skySoft text-slate-600 border border-slate-200 text-xs font-bold transition-all cursor-pointer">📚 Giáo trình</button>
+          <button type="button" data-cat="dien-gia-dung" onclick="setCategoryFilter('dien-gia-dung')" class="cat-pill px-4 py-2 rounded-xl bg-white hover:bg-skySoft text-slate-600 border border-slate-200 text-xs font-bold transition-all cursor-pointer">⚡ Điện gia dụng</button>
+          <button type="button" data-cat="noi-that" onclick="setCategoryFilter('noi-that')" class="cat-pill px-4 py-2 rounded-xl bg-white hover:bg-skySoft text-slate-600 border border-slate-200 text-xs font-bold transition-all cursor-pointer">🪑 Nội thất & Trọ</button>
+          <button type="button" data-cat="phuong-tien" onclick="setCategoryFilter('phuong-tien')" class="cat-pill px-4 py-2 rounded-xl bg-white hover:bg-skySoft text-slate-600 border border-slate-200 text-xs font-bold transition-all cursor-pointer">🚲 Phương tiện & Học tập</button>
+        </div>
+      </div>
+
+      <!-- Lưới sản phẩm -->
+      <div id="product-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+      <div id="empty-product-state" class="hidden bg-white rounded-3xl border border-slate-200 p-10 text-center space-y-3">
+        <div class="text-4xl">🔍</div>
+        <h3 class="font-display font-bold text-lg text-brandBlue">Không tìm thấy món đồ phù hợp</h3>
+        <p class="text-sm text-slate-500">Thử đổi từ khóa hoặc đặt lại bộ lọc 4 cụm KTX nhé.</p>
+        <button type="button" onclick="resetFilters()" class="px-5 py-2.5 rounded-xl bg-brandBlue text-white text-xs font-bold cursor-pointer">Xem tất cả đồ dùng</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ĐĂNG KÝ GỬI ĐỒ (CONSIGNMENT) ================= -->
+  <section id="dang-ky-gui" class="py-12 sm:py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="glass-surface rounded-[2rem] border border-emerald-100 shadow-card p-6 sm:p-10 reveal">
+        <div class="grid lg:grid-cols-12 gap-8 items-start">
+          <!-- Cột giới thiệu ký gửi & máy tính thực nhận -->
+          <div class="lg:col-span-5 space-y-5">
+            <div>
+              <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-ecoGreen">
+                <span class="w-1.5 h-1.5 rounded-full bg-brandGold"></span>
+                Ký gửi nhanh trong 60 giây
+              </span>
+              <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-brandBlueDark mt-1">
+                Dọn phòng trọ — <span class="text-ecoGreen">ra tiền ngay</span>
+              </h2>
+              <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+                Bạn mang đồ tới sảnh KTX hoặc chờ CTV qua nhận. Phí kiểm định & lưu kho chỉ <strong class="text-brandBlue">12% khi bán thành công</strong> — không bán được không mất phí!
+              </p>
+            </div>
+
+            <!-- Máy tính thực nhận trực tiếp -->
+            <div class="bg-gradient-to-br from-brandBlue to-brandBlueDark text-white rounded-3xl p-5 shadow-glowBlue space-y-3">
+              <div class="flex items-center justify-between text-xs text-sky-200 font-semibold">
+                <span>Ước tính thực nhận (minh bạch)</span>
+                <span class="px-2 py-0.5 rounded-full bg-white/15 text-brandGoldBright font-bold">Phí 12%</span>
+              </div>
+              <div class="flex items-baseline justify-between gap-2 pt-1">
+                <span class="text-xs text-sky-100">Bạn thực nhận về ví:</span>
+                <span id="calc-net" class="font-display font-extrabold text-2xl text-brandGoldBright">158.000đ</span>
+              </div>
+              <div class="h-px bg-white/15"></div>
+              <div class="grid grid-cols-2 gap-3 text-xs">
+                <div>
+                  <div class="text-sky-200">Giá bạn đăng bán</div>
+                  <div id="calc-sell" class="font-bold text-white mt-0.5">180.000đ</div>
+                </div>
+                <div>
+                  <div class="text-sky-200">Phí kiểm định & CTV</div>
+                  <div id="calc-fee" class="font-bold text-emerald-300 mt-0.5">-22.000đ</div>
+                </div>
+              </div>
+              <div class="text-[11px] text-sky-100 bg-white/10 rounded-xl p-2.5 flex items-center gap-2">
+                <span>💡</span>
+                <span id="calc-save-tip">Người mua tiết kiệm <strong>40%</strong> so với giá gốc mới!</span>
+              </div>
+            </div>
+
+            <!-- Lợi thế khi ký gửi -->
+            <ul class="space-y-2.5 text-xs sm:text-sm text-slate-600">
+              <li class="flex items-center gap-2.5"><span class="w-6 h-6 rounded-lg bg-ecoSoft text-ecoGreen flex items-center justify-center font-bold">1</span> Không tốn công tiếp người lạ, không sợ bom hàng</li>
+              <li class="flex items-center gap-2.5"><span class="w-6 h-6 rounded-lg bg-skySoft text-brandBlue flex items-center justify-center font-bold">2</span> Có biên bản ảnh chụp & video xác nhận tại sảnh KTX</li>
+              <li class="flex items-center gap-2.5"><span class="w-6 h-6 rounded-lg bg-goldSoft text-amber-700 flex items-center justify-center font-bold">3</span> Hỗ trợ chuyển tiền ngay khi người mua đồng kiểm xong</li>
+            </ul>
+          </div>
+
+          <!-- Cột Form đăng ký gửi -->
+          <div class="lg:col-span-7 bg-white rounded-3xl border border-slate-200 p-5 sm:p-7 shadow-soft">
+            <form id="consign-form" onsubmit="handleConsignSubmit(event)" class="space-y-4">
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div class="sm:col-span-2">
+                  <label class="block text-xs font-bold text-slate-700 mb-1.5">Tên món đồ *</label>
+                  <input id="consign-name" type="text" required placeholder="VD: Quạt đứng Senko 3 cánh màu xám xanh" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-brandBlue/25" />
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1.5">Danh mục *</label>
+                  <select id="consign-category" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-brandBlue/25">
+                    <option value="giao-trinh">📚 Giáo trình</option>
+                    <option value="dien-gia-dung" selected>⚡ Điện gia dụng</option>
+                    <option value="noi-that">🪑 Nội thất & Trọ</option>
+                    <option value="phuong-tien">🚲 Phương tiện & Học tập</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1.5">Cụm KTX bàn giao *</label>
+                  <select id="consign-ktx" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-brandBlue/25">
+                    <option value="KTX Trường Bia">KTX Trường Bia</option>
+                    <option value="KTX Đống Đa">KTX Đống Đa</option>
+                    <option value="KTX Tây Lộc">KTX Tây Lộc</option>
+                    <option value="KTX Ngô Quyền">KTX Ngô Quyền</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1.5">Giá mua mới (VNĐ) *</label>
+                  <input id="consign-orig-price" type="number" min="10000" step="5000" value="300000" oninput="updateConsignCalculator()" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-brandBlue/25" />
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1.5">Giá muốn bán (VNĐ) *</label>
+                  <input id="consign-price" type="number" min="5000" step="5000" value="180000" oninput="updateConsignCalculator()" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-bold text-ecoGreen focus:outline-none focus:ring-2 focus:ring-ecoGreen/25" />
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1.5">Độ mới thực tế (%) *</label>
+                  <input id="consign-condition" type="number" min="50" max="99" value="88" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-brandBlue/25" />
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1.5">Hình thức bàn giao</label>
+                  <select id="consign-handoff" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-brandBlue/25">
+                    <option value="Gửi sẵn tại sảnh KTX (Được gắn nhãn Uy tín)">Gửi sẵn sảnh KTX (Nhãn Uy tín)</option>
+                    <option value="Giữ tại phòng, giao CTV khi có đơn">Giữ tại phòng, giao CTV khi có đơn</option>
+                  </select>
+                </div>
+
+                <div class="sm:col-span-2">
+                  <label class="block text-xs font-bold text-slate-700 mb-1.5">Ảnh thật sản phẩm (không bắt buộc)</label>
+                  <input id="consign-image-input" type="file" accept="image/*" onchange="handleConsignImageSelect(event)" class="block w-full text-xs text-slate-500 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-skySoft file:text-brandBlue hover:file:bg-sky-100 cursor-pointer" />
+                  <img id="consign-image-preview" alt="Xem trước ảnh ký gửi" class="hidden mt-3 w-28 h-28 object-cover rounded-2xl border border-sky-200" />
+                </div>
+
+                <div class="sm:col-span-2">
+                  <label class="block text-xs font-bold text-slate-700 mb-1.5">Mô tả ngắn tình trạng *</label>
+                  <textarea id="consign-desc" rows="2" required placeholder="VD: Mua đầu năm 2, ít dùng, dây nguồn và nút bấm hoạt động tốt..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-brandBlue/25"></textarea>
+                </div>
+
+                <div class="sm:col-span-2 p-3 rounded-xl bg-skySoft/80 border border-sky-200 flex items-center justify-between gap-3 text-xs text-slate-700">
+                  <span>📋 Bước tiếp theo: <strong>Bảng Điều Khoản & Cam Kết Ký Gửi</strong> sẽ hiển thị để bạn đọc và tích chấp nhận trước khi đăng.</span>
+                  <button type="button" onclick="openConsignTermsPreview()" class="shrink-0 font-bold text-brandBlue hover:text-ecoGreen underline cursor-pointer">
+                    Xem trước
+                  </button>
+                </div>
+              </div>
+
+              <button type="submit" class="w-full py-3.5 rounded-xl bg-ecoGreen hover:bg-ecoGreenDark text-white font-bold text-sm shadow-glowGreen transition-colors cursor-pointer flex items-center justify-center gap-2">
+                <i data-lucide="file-check-2" class="w-4 h-4"></i>
+                <span>Đọc Điều Khoản & Đăng Ký Gửi</span>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= QUY TRÌNH KTX 3 BƯỚC NGANG ================= -->
+  <section id="quy-trinh-ktx" class="py-12 sm:py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-10 reveal">
+        <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-brandBlue">
+          <span class="w-1.5 h-1.5 rounded-full bg-brandGold"></span>
+          Vận hành tinh gọn
+        </span>
+        <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-brandBlueDark mt-1">
+          Quy trình 3 bước giao nhận KTX
+        </h2>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-5 relative reveal">
+        <!-- Đường nối ngang trên desktop -->
+        <div class="hidden md:block absolute top-11 left-[18%] right-[18%] h-0.5 bg-gradient-to-r from-brandBlue via-ecoGreen to-brandGoldBright opacity-40" aria-hidden="true"></div>
+
+        <div class="relative bg-white/95 rounded-3xl p-6 border border-sky-100 shadow-soft text-center space-y-3">
+          <div class="w-12 h-12 mx-auto rounded-2xl bg-brandBlue text-white font-display font-extrabold text-lg flex items-center justify-center shadow-glowBlue relative z-10">01</div>
+          <h3 class="font-display font-bold text-lg text-brandBlueDark">Chọn & Chốt giá nội sàn</h3>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Đăng nhập MSSV, xem biên bản kiểm định, thương lượng giá ngay trên web và đặt giao về đúng sảnh KTX của bạn.</p>
+        </div>
+
+        <div class="relative bg-white/95 rounded-3xl p-6 border border-emerald-100 shadow-soft text-center space-y-3">
+          <div class="w-12 h-12 mx-auto rounded-2xl bg-ecoGreen text-white font-display font-extrabold text-lg flex items-center justify-center shadow-glowGreen relative z-10">02</div>
+          <h3 class="font-display font-bold text-lg text-brandBlueDark">CTV kiểm định & giao ~2 giờ</h3>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">CTV trực ca test thiết bị (cắm điện, kiểm tra trang sách), chụp ảnh đối soát rồi giao tận tay tại bàn trực.</p>
+        </div>
+
+        <div class="relative bg-white/95 rounded-3xl p-6 border border-amber-100 shadow-soft text-center space-y-3">
+          <div class="w-12 h-12 mx-auto rounded-2xl bg-brandGoldBright text-brandBlueDark font-display font-extrabold text-lg flex items-center justify-center shadow-soft relative z-10">03</div>
+          <h3 class="font-display font-bold text-lg text-brandBlueDark">Đồng kiểm & Giải ngân an toàn</h3>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Người mua ưng ý mới thanh toán. Hệ thống bảo hành kỹ thuật ẩn 24–48h cho đồ điện và giải ngân ngay cho người bán.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ĐIỀU KHOẢN & 5 CƠ CHẾ BẢO VỆ (BẢNG ĐỐI CHIẾU 2 CỘT) ================= -->
+  <section id="dieu-khoan-bao-ve" class="py-12 sm:py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="glass-surface rounded-[2rem] border border-sky-100 shadow-card p-6 sm:p-10 reveal">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+          <div>
+            <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-ecoGreen">
+              <span class="w-1.5 h-1.5 rounded-full bg-brandGold"></span>
+              Minh bạch & An toàn 2 chiều
+            </span>
+            <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-brandBlueDark mt-1">
+              Điều khoản & 5 cơ chế bảo vệ sinh viên
+            </h2>
+          </div>
+          <p class="text-xs text-slate-500 max-w-sm">Trình bày ngắn gọn theo dạng <strong class="text-brandBlue">1 chỉ số lớn + 2 cột đối chiếu</strong> để dễ theo dõi trên máy chiếu lẫn điện thoại.</p>
+        </div>
+
+        <!-- Tabs chọn 5 trụ cột -->
+        <div class="flex flex-wrap gap-2 mb-6">
+          <button type="button" data-policy="terms" onclick="setPolicyTab('terms')" class="policy-tab px-4 py-2 rounded-xl text-xs font-bold border border-slate-200 transition-all cursor-pointer">Điều khoản Mua–Bán</button>
+          <button type="button" data-policy="anti-off" onclick="setPolicyTab('anti-off')" class="policy-tab px-4 py-2 rounded-xl text-xs font-bold border border-slate-200 transition-all cursor-pointer">Chống giao dịch ngoài</button>
+          <button type="button" data-policy="anti-ghost" onclick="setPolicyTab('anti-ghost')" class="policy-tab px-4 py-2 rounded-xl text-xs font-bold border border-slate-200 transition-all cursor-pointer">Chống đăng ảo</button>
+          <button type="button" data-policy="anti-bomb" onclick="setPolicyTab('anti-bomb')" class="policy-tab px-4 py-2 rounded-xl text-xs font-bold border border-slate-200 transition-all cursor-pointer">Chống bom hàng</button>
+          <button type="button" data-policy="alumni" onclick="setPolicyTab('alumni')" class="policy-tab px-4 py-2 rounded-xl text-xs font-bold border border-slate-200 transition-all cursor-pointer">Cựu SV (Alumni)</button>
+        </div>
+
+        <!-- Khung hiển thị nội dung động -->
+        <div id="policy-content-box" class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-7 shadow-soft"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= BÁO LỖI & 4 ĐIỂM TRỰC CTV KTX ================= -->
+  <section id="bao-loi-lien-he" class="py-12 sm:py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-7 items-start reveal">
+        <!-- Cột trái: Form gửi phiếu báo lỗi / góp ý -->
+        <div class="lg:col-span-5 space-y-5">
+          <div class="bg-white/95 rounded-3xl border border-sky-100 shadow-soft p-6">
+            <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-rose-600">
+              <span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span>
+              Hỗ trợ nhanh trong 30 phút
+            </span>
+            <h3 class="font-display font-extrabold text-xl text-brandBlueDark mt-1">Báo lỗi & Phản ánh đơn hàng</h3>
+
+            <form id="ticket-form" onsubmit="handleTicketSubmit(event)" class="space-y-3.5 mt-4">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Loại hỗ trợ</label>
+                <select id="ticket-type" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-brandBlue/25">
+                  <option value="Lỗi giao diện / tính năng web">💻 Lỗi giao diện / tính năng web</option>
+                  <option value="Báo cáo giao dịch ngoài sàn">🚨 Báo cáo giao dịch ngoài sàn</option>
+                  <option value="Hỗ trợ bảo hành / khiếu nại đơn">🛡️ Hỗ trợ bảo hành / khiếu nại đơn</option>
+                  <option value="Góp ý cải thiện EcoSwap Campus">💡 Góp ý cải thiện EcoSwap Campus</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Số điện thoại / Zalo liên hệ *</label>
+                <input id="ticket-contact" type="text" required placeholder="VD: 0905123456" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-brandBlue/25" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Nội dung chi tiết / Mã sản phẩm *</label>
+                <textarea id="ticket-message" rows="3" required placeholder="Mô tả sự cố bạn gặp hoặc thông tin CTV cần xác minh..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-brandBlue/25"></textarea>
+              </div>
+              <button type="submit" class="w-full py-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm transition-colors cursor-pointer flex items-center justify-center gap-2">
+                <i data-lucide="send" class="w-4 h-4"></i>
+                <span>Gửi Phiếu Báo Cáo Ngay</span>
+              </button>
+            </form>
+          </div>
+
+          <!-- Danh sách phiếu đã tiếp nhận -->
+          <div class="bg-white/95 rounded-3xl border border-slate-200 p-5 shadow-soft">
+            <div class="flex items-center justify-between mb-3">
+              <h4 class="font-display font-bold text-sm text-brandBlueDark">📋 Phiếu Báo Cáo Đã Tiếp Nhận (<span id="ticket-count">1</span>)</h4>
+              <span class="text-[11px] text-slate-400">Phản hồi ~30 phút</span>
+            </div>
+            <div id="ticket-list" class="space-y-2.5"></div>
+          </div>
+        </div>
+
+        <!-- Cột phải: 4 Điểm Trực CTV KTX (Có nút Nhắn CTV trực tiếp & Copy Zalo) -->
+        <div class="lg:col-span-7 bg-white/95 rounded-3xl border border-emerald-100 shadow-soft p-6 sm:p-7 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-ecoGreen">
+                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                Đang trực ca (08:00 – 19:30)
+              </span>
+              <h3 class="font-display font-extrabold text-xl sm:text-2xl text-brandBlueDark mt-1">
+                4 Điểm Trực CTV KTX Đại Học Huế
+              </h3>
+            </div>
+            <button type="button" onclick="openCtvChatModal('truong-bia')" class="px-4 py-2 rounded-xl bg-ecoGreen hover:bg-ecoGreenDark text-white font-bold text-xs inline-flex items-center gap-1.5 cursor-pointer shadow-soft">
+              <i data-lucide="message-circle" class="w-4 h-4"></i>
+              <span>Mở Chat CTV</span>
+            </button>
+          </div>
+
+          <div id="ctv-stations-grid" class="grid sm:grid-cols-2 gap-4"></div>
+
+          <div class="p-4 rounded-2xl bg-skySoft border border-sky-200 text-xs text-slate-700 flex items-start gap-3">
+            <span class="text-lg">💡</span>
+            <div>
+              <strong class="text-brandBlue">Mẹo dùng nhanh:</strong> Bấm <strong>Nhắn CTV</strong> ở bất kỳ thẻ nào bên trên (hoặc ngay trên phiếu <em>Đặt Hàng Thành Công</em>) để trò chuyện trực tiếp, kiểm tra tình trạng đơn hoặc hẹn giờ giao tại sảnh KTX.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER (CÓ LOGO CHÍNH THỨC) ================= -->
+  <footer class="bg-white border-t border-sky-100 mt-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div class="grid md:grid-cols-12 gap-8 items-start">
+        <div class="md:col-span-5 space-y-3">
+          <div class="flex items-center gap-3">
+            <svg class="w-14 h-12" aria-hidden="true">
+              <use href="#ecoswap-logo-mark" />
+            </svg>
+            <div class="leading-none">
+              <div class="font-display font-extrabold text-2xl text-brandBlue">EcoSwap</div>
+              <div class="flex items-center gap-1.5 mt-0.5 text-sm font-display font-bold text-ecoGreen">
+                <span class="w-1.5 h-1.5 rounded-full bg-brandGold"></span>
+                <span>Campus</span>
+                <span class="w-1.5 h-1.5 rounded-full bg-brandGold"></span>
+              </div>
+            </div>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-500 max-w-sm leading-relaxed">
+            Dự án cộng đồng hỗ trợ sinh viên Đại học Huế tiết kiệm chi phí, tái sử dụng đồ dùng bền vững và xây dựng thói quen tiêu dùng xanh ngay trong KTX.
+          </p>
+        </div>
+
+        <div class="md:col-span-3 space-y-2 text-xs sm:text-sm">
+          <div class="font-display font-bold text-brandBlueDark">Điều hướng nhanh</div>
+          <ul class="space-y-1.5 text-slate-500">
+            <li><a href="#danh-muc-hang-hoa" class="hover:text-brandBlue">Sàn trao đổi sinh viên</a></li>
+            <li><a href="#dang-ky-gui" class="hover:text-ecoGreen">Đăng ký gửi đồ</a></li>
+            <li><a href="#quy-trinh-ktx" class="hover:text-brandBlue">Quy trình 3 bước</a></li>
+            <li><a href="#dieu-khoan-bao-ve" class="hover:text-brandBlue">Điều khoản & Bảo vệ</a></li>
+          </ul>
+        </div>
+
+        <div class="md:col-span-4 space-y-2.5 text-xs sm:text-sm">
+          <div class="font-display font-bold text-brandBlueDark">Chia sẻ & Thuyết trình</div>
+          <p class="text-slate-500">Dùng nút bên dưới để lấy mã QR demo tự động đăng nhập sẵn hoặc tải tệp <code>index.html</code> cập nhật lên GitHub Pages.</p>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="openShareModal()" class="px-4 py-2 rounded-xl bg-brandBlue hover:bg-brandBlueDark text-white font-bold text-xs cursor-pointer">Mở QR & Link</button>
+            <button type="button" onclick="replayWelcomeEffect()" class="px-4 py-2 rounded-xl bg-skySoft hover:bg-sky-100 text-brandBlue font-bold text-xs cursor-pointer">✨ Xem lại Chào mừng</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400">
+        <span>© 2026 EcoSwap Campus • Đại học Huế. Thiết kế tối giản đồng bộ nhận diện sáng tươi.</span>
+        <span>Hỗ trợ sinh viên 4 cụm KTX: Trường Bia · Đống Đa · Tây Lộc · Ngô Quyền</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= MODAL 1: ĐĂNG NHẬP / ĐĂNG KÝ SV ================= -->
+  <div id="auth-modal" onclick="if(event.target===this) closeAuthModal()" class="fixed inset-0 z-[85] hidden items-center justify-center p-4 bg-brandBlueDark/50 backdrop-blur-sm">
+    <div class="bg-white rounded-3xl border border-sky-100 shadow-modal max-w-md w-full overflow-hidden">
+      <div class="px-6 py-4 bg-gradient-to-r from-brandBlue to-ecoGreen text-white flex items-center justify-between">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-yellow-200">Xác thực nội bộ ĐH Huế</span>
+          <h3 class="font-display font-extrabold text-lg">Đăng nhập Tài khoản Sinh viên</h3>
+        </div>
+        <button type="button" onclick="closeAuthModal()" class="p-1.5 rounded-xl bg-white/15 hover:bg-white/25 cursor-pointer">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <form id="auth-form" onsubmit="handleAuthSubmit(event)" class="p-6 space-y-4">
+        <!-- Nút đăng nhập demo 1 chạm -->
+        <button type="button" onclick="loginDemoAccount()" class="w-full py-2.5 px-4 rounded-xl bg-goldSoft hover:bg-amber-100 border border-amber-300 text-amber-900 font-bold text-xs flex items-center justify-center gap-2 cursor-pointer transition-colors">
+          <span>⚡</span>
+          <span>Dùng nhanh SV Demo (Nguyễn Minh Anh · 23K4080123)</span>
+        </button>
+
+        <div class="flex items-center gap-3 text-[11px] text-slate-400">
+          <div class="h-px flex-1 bg-slate-200"></div>
+          <span>hoặc nhập thông tin của bạn</span>
+          <div class="h-px flex-1 bg-slate-200"></div>
+        </div>
+
+        <div class="space-y-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Họ và tên sinh viên *</label>
+            <input id="auth-name" type="text" required placeholder="VD: Trần Minh Quân" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-brandBlue/25" />
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Mã số sinh viên *</label>
+              <input id="auth-mssv" type="text" required placeholder="VD: 23K4080123" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-brandBlue/25" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">SĐT / Zalo *</label>
+              <input id="auth-phone" type="tel" required placeholder="0905xxxxxx" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-brandBlue/25" />
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Trường thành viên</label>
+              <select id="auth-school" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-brandBlue/25">
+                <option value="ĐH Kinh tế">ĐH Kinh tế</option>
+                <option value="ĐH Khoa học">ĐH Khoa học</option>
+                <option value="ĐH Sư phạm">ĐH Sư phạm</option>
+                <option value="ĐH Y - Dược">ĐH Y - Dược</option>
+                <option value="ĐH Ngoại ngữ">ĐH Ngoại ngữ</option>
+                <option value="ĐH Luật">ĐH Luật</option>
+                <option value="ĐH Nông Lâm">ĐH Nông Lâm</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Cụm KTX</label>
+              <select id="auth-ktx" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-brandBlue/25">
+                <option value="KTX Trường Bia">KTX Trường Bia</option>
+                <option value="KTX Đống Đa">KTX Đống Đa</option>
+                <option value="KTX Tây Lộc">KTX Tây Lộc</option>
+                <option value="KTX Ngô Quyền">KTX Ngô Quyền</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <button type="submit" class="w-full py-3 rounded-xl bg-brandBlue hover:bg-brandBlueDark text-white font-bold text-sm shadow-glowBlue transition-colors cursor-pointer">
+          Xác nhận vào Sàn EcoSwap
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= MODAL 2: CHI TIẾT SẢN PHẨM & BÌNH LUẬN LỌC SĐT ================= -->
+  <div id="detail-modal" onclick="if(event.target===this) closeDetailModal()" class="fixed inset-0 z-[70] hidden items-center justify-center p-4 bg-brandBlueDark/50 backdrop-blur-sm">
+    <div class="bg-white rounded-3xl border border-sky-100 shadow-modal max-w-2xl w-full max-h-[92vh] overflow-hidden flex flex-col">
+      <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-surface">
+        <span class="text-xs font-bold text-brandBlue uppercase tracking-wide">Chi tiết kiểm định sản phẩm</span>
+        <button type="button" onclick="closeDetailModal()" class="p-2 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 cursor-pointer">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div id="detail-modal-body" class="p-6 overflow-y-auto flex-1 space-y-5"></div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL 3: THƯƠNG LƯỢNG GIÁ ================= -->
+  <div id="negotiate-modal" onclick="if(event.target===this) closeNegotiateModal()" class="fixed inset-0 z-[75] hidden items-center justify-center p-4 bg-brandBlueDark/50 backdrop-blur-sm">
+    <div class="bg-white rounded-3xl border border-sky-100 shadow-modal max-w-md w-full overflow-hidden">
+      <div class="px-6 py-4 bg-skySoft border-b border-sky-100 flex items-center justify-between">
+        <div>
+          <span class="text-[11px] font-bold text-ecoGreen uppercase">Thương lượng lịch sự nội sàn</span>
+          <h3 class="font-display font-extrabold text-lg text-brandBlueDark">Đề xuất giá mua</h3>
+        </div>
+        <button type="button" onclick="closeNegotiateModal()" class="p-2 rounded-xl bg-white border border-slate-200 cursor-pointer">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div id="negotiate-body" class="p-6 space-y-4"></div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL 4: PHIẾU ĐẶT HÀNG THÀNH CÔNG (CÓ NÚT NHẮN TRỰC TIẾP CTV) ================= -->
+  <div id="receipt-modal" onclick="if(event.target===this) closeReceiptModal()" class="fixed inset-0 z-[80] hidden items-center justify-center p-4 bg-brandBlueDark/55 backdrop-blur-sm">
+    <div class="bg-white rounded-3xl border border-emerald-100 shadow-modal max-w-md w-full p-6 sm:p-7 text-center relative space-y-4">
+      <button type="button" onclick="closeReceiptModal()" class="absolute top-4 right-4 p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 cursor-pointer">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+
+      <div class="w-14 h-14 mx-auto rounded-2xl bg-ecoSoft text-ecoGreen flex items-center justify-center text-2xl shadow-soft">✅</div>
+      <div>
+        <h3 class="font-display font-extrabold text-2xl text-brandBlueDark">Đặt Hàng KTX Thành Công!</h3>
+        <p class="text-xs text-slate-500 mt-1">Mã đối soát đơn hàng: <strong id="receipt-code" class="text-brandBlue">ECO-DHH-1070</strong></p>
+      </div>
+
+      <div id="receipt-summary" class="text-left bg-surface border border-slate-200 rounded-2xl p-4 text-xs sm:text-[13px] space-y-1.5 text-slate-700"></div>
+
+      <div class="space-y-2.5 pt-1">
+        <!-- Nút nhắn trực tiếp với CTV phụ trách đúng cụm KTX đơn hàng -->
+        <button id="receipt-chat-ctv-btn" type="button" onclick="openCtvFromReceipt()" class="w-full py-3 rounded-xl bg-ecoGreen hover:bg-ecoGreenDark text-white font-bold text-sm shadow-glowGreen transition-colors cursor-pointer flex items-center justify-center gap-2">
+          <i data-lucide="message-circle" class="w-4 h-4"></i>
+          <span id="receipt-chat-ctv-label">Nhắn trực tiếp với CTV</span>
+        </button>
+
+        <button type="button" onclick="copyReceiptMessage()" class="w-full py-3 rounded-xl bg-brandBlue hover:bg-brandBlueDark text-white font-bold text-sm transition-colors cursor-pointer">
+          📋 Sao chép Tin nhắn Đối soát gửi Zalo CTV
+        </button>
+
+        <button type="button" onclick="closeReceiptModal()" class="w-full py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition-colors cursor-pointer">
+          Tiếp tục khám phá Sàn
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL 5: QR & CHIA SẺ LINK / TẢI INDEX.HTML ================= -->
+  <div id="share-modal" onclick="if(event.target===this) closeShareModal()" class="fixed inset-0 z-[75] hidden items-center justify-center p-4 bg-brandBlueDark/55 backdrop-blur-sm">
+    <div class="bg-white rounded-3xl border border-sky-100 shadow-modal max-w-md w-full p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <span class="text-[11px] font-bold uppercase text-ecoGreen">Chia sẻ & Thuyết trình</span>
+          <h3 class="font-display font-extrabold text-lg text-brandBlueDark">Mã QR & Tải file index.html</h3>
+        </div>
+        <button type="button" onclick="closeShareModal()" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 cursor-pointer">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div class="flex flex-col items-center bg-surface border border-sky-100 rounded-2xl p-4 space-y-3">
+        <div id="qr-container" class="bg-white p-3 rounded-2xl border border-slate-200 shadow-sm flex items-center justify-center min-w-[164px] min-h-[164px]"></div>
+        <label class="flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer">
+          <input id="share-demo-toggle" type="checkbox" checked onchange="refreshShareQr()" class="w-4 h-4 rounded border-slate-300 text-ecoGreen focus:ring-ecoGreen" />
+          <span>Tự đăng nhập sẵn SV Demo (<code>?demo=1</code>)</span>
+        </label>
+        <input id="share-url-input" type="text" readonly class="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs text-slate-600 font-mono text-center" />
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        <button type="button" onclick="copyShareLink()" class="py-2.5 px-4 rounded-xl bg-brandBlue hover:bg-brandBlueDark text-white font-bold text-xs cursor-pointer">
+          📋 Sao chép link
+        </button>
+        <button type="button" onclick="downloadStandaloneHtml()" class="py-2.5 px-4 rounded-xl bg-ecoGreen hover:bg-ecoGreenDark text-white font-bold text-xs cursor-pointer">
+          ⬇️ Tải tệp index.html
+        </button>
+      </div>
+      <p class="text-[11px] text-slate-500 text-center">Tải tệp <strong>index.html</strong> này rồi upload đè lên kho GitHub Pages <code>EcoSwapCampus</code> để cập nhật giao diện logo mới ngay lập tức.</p>
+    </div>
+  </div>
+
+  <!-- ================= MODAL 6: CHAT TRỰC TIẾP VỚI 4 CTV KTX ================= -->
+  <div id="ctv-chat-modal" onclick="if(event.target===this) closeCtvChatModal()" class="fixed inset-0 z-[82] hidden items-center justify-center p-4 bg-brandBlueDark/55 backdrop-blur-sm">
+    <div class="bg-white rounded-3xl border border-emerald-100 shadow-modal max-w-lg w-full h-[560px] max-h-[90vh] overflow-hidden flex flex-col">
+      <!-- Header Chat -->
+      <div class="px-5 py-3.5 bg-gradient-to-r from-brandBlue to-ecoGreen text-white flex items-center justify-between gap-2">
+        <div class="flex items-center gap-3">
+          <div class="relative">
+            <div id="ctv-chat-avatar" class="w-10 h-10 rounded-full bg-white text-brandBlue font-display font-extrabold text-sm flex items-center justify-center">MQ</div>
+            <span class="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-emerald-400 border-2 border-white"></span>
+          </div>
+          <div>
+            <div id="ctv-chat-name" class="font-display font-bold text-sm">CTV Minh Quân</div>
+            <div id="ctv-chat-sub" class="text-[11px] text-emerald-100">Trực ca • KTX Trường Bia</div>
+          </div>
+        </div>
+        <button type="button" onclick="closeCtvChatModal()" class="p-2 rounded-xl bg-white/15 hover:bg-white/25 cursor-pointer">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <!-- Chuyển nhanh giữa 4 điểm trực KTX -->
+      <div id="ctv-switch-bar" class="px-3 py-2 bg-surface border-b border-slate-200 flex gap-1.5 overflow-x-auto"></div>
+
+      <!-- Khung tin nhắn -->
+      <div id="ctv-chat-messages" class="flex-1 overflow-y-auto p-4 space-y-3 bg-skySoft/35"></div>
+
+      <!-- Gợi ý hỏi nhanh 1 chạm -->
+      <div class="px-3 py-2 bg-white border-t border-slate-100 flex gap-1.5 overflow-x-auto">
+        <button type="button" onclick="sendQuickCtvMsg('Cho mình hỏi đơn hàng khi nào CTV giao tới sảnh ạ?')" class="shrink-0 px-3 py-1.5 rounded-full bg-skySoft hover:bg-sky-100 text-brandBlue text-[11px] font-semibold cursor-pointer">⏱️ Khi nào giao?</button>
+        <button type="button" onclick="sendQuickCtvMsg('Mình có thể kiểm tra hoạt động sản phẩm trước khi thanh toán không?')" class="shrink-0 px-3 py-1.5 rounded-full bg-ecoSoft hover:bg-emerald-100 text-ecoGreen text-[11px] font-semibold cursor-pointer">🔍 Test đồ?</button>
+        <button type="button" onclick="sendQuickCtvMsg('Mình muốn mang đồ qua bàn trực KTX ký gửi chiều nay.')" class="shrink-0 px-3 py-1.5 rounded-full bg-goldSoft hover:bg-amber-100 text-amber-800 text-[11px] font-semibold cursor-pointer">📦 Ký gửi</button>
+        <button type="button" onclick="sendQuickCtvMsg('Vị trí bàn trực KTX mình nằm ở đâu ạ?')" class="shrink-0 px-3 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-semibold cursor-pointer">📍 Vị trí bàn trực</button>
+      </div>
+
+      <!-- Ô nhập tin nhắn -->
+      <div class="p-3 bg-white border-t border-slate-200 space-y-2">
+        <form onsubmit="handleCtvChatSubmit(event)" class="flex gap-2">
+          <input id="ctv-chat-input" type="text" placeholder="Nhập tin nhắn gửi CTV..." class="flex-1 px-3.5 py-2.5 rounded-xl bg-surface border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-ecoGreen/30" />
+          <button type="submit" class="px-4 py-2.5 rounded-xl bg-ecoGreen hover:bg-ecoGreenDark text-white font-bold text-xs cursor-pointer flex items-center gap-1">
+            <i data-lucide="send" class="w-4 h-4"></i>
+            <span class="hidden sm:inline">Gửi</span>
+          </button>
+        </form>
+        <div class="flex items-center justify-between text-[10px] text-slate-400">
+          <span>🛡️ Tự động che SĐT cá nhân để bảo vệ giao dịch nội sàn</span>
+          <button type="button" onclick="copyCtvChatHistory()" class="font-bold text-brandBlue hover:text-ecoGreen cursor-pointer">
+            📋 Copy lịch sử chat
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL 7: BẢNG ĐIỀU KHOẢN & CAM KẾT KÝ GỬI ================= -->
+  <div id="consign-terms-modal" onclick="if(event.target===this) closeConsignTermsModal()" class="fixed inset-0 z-[80] hidden items-center justify-center p-4 bg-brandBlueDark/55 backdrop-blur-sm">
+    <div class="bg-white rounded-3xl border border-sky-100 shadow-modal max-w-xl w-full overflow-hidden relative max-h-[92vh] flex flex-col">
+      <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between gap-3 bg-surface">
+        <div>
+          <span class="text-[11px] font-extrabold uppercase tracking-wider text-ecoGreen">Xác nhận bắt buộc trước khi gửi</span>
+          <h3 class="font-display font-extrabold text-lg text-brandBlueDark">Bảng Điều Khoản & Cam Kết Ký Gửi</h3>
+        </div>
+        <button type="button" onclick="closeConsignTermsModal()" class="p-2 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-slate-600 cursor-pointer">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div class="p-6 overflow-y-auto flex-1 space-y-4">
+        <div id="consign-terms-summary" class="hidden p-4 rounded-2xl bg-ecoSoft border border-emerald-200 text-xs space-y-1.5"></div>
+
+        <div class="p-4 rounded-2xl bg-surface border border-slate-200 space-y-3 text-xs sm:text-[13px] text-slate-700 leading-relaxed">
+          <div class="font-bold text-brandBlue text-sm pb-2 border-b border-slate-200 flex items-center gap-2">
+            <i data-lucide="shield-check" class="w-4 h-4 text-ecoGreen"></i>
+            <span>5 Quy Định Dành Cho Sinh Viên Ký Gửi EcoSwap Campus</span>
+          </div>
+          <ol class="space-y-2.5 list-decimal pl-4">
+            <li><strong class="text-brandBlueDark">Nguồn gốc & Độ trung thực:</strong> Đồ ký gửi thuộc quyền sở hữu hợp pháp của sinh viên ĐH Huế, không đăng hàng cấm hoặc thiết bị chập cháy; mô tả đúng tình trạng thực tế và độ mới (%).</li>
+            <li><strong class="text-brandBlueDark">Phí dịch vụ minh bạch 12%:</strong> EcoSwap chỉ thu phí kiểm định, lưu kho và hỗ trợ giao nhận <strong>12% khi đơn bán thành công</strong>. Không phát sinh phí ẩn nếu rút đồ trước khi có người đặt.</li>
+            <li><strong class="text-brandBlueDark">Cam kết bàn giao trong 12 giờ (Chống đăng ảo):</strong> Khi có người mua chốt đơn, người bán bàn giao đồ cho CTV tại sảnh KTX trong vòng <strong>12 giờ</strong>. Cố tình đăng nhưng không bán sẽ bị cảnh báo hoặc tạm khóa 30 ngày.</li>
+            <li><strong class="text-brandBlueDark">Không lôi kéo giao dịch ngoài sàn:</strong> Không gửi SĐT/Zalo cá nhân để giao dịch tự phát nhằm né kiểm định; giao dịch ngoài hệ thống không được Ví Escrow bảo vệ.</li>
+            <li><strong class="text-brandBlueDark">Đối soát & Bảo hành 24–48h:</strong> Biên bản kiểm định cùng ảnh/video tại bàn trực CTV là căn cứ giải quyết tranh chấp. Đồ điện gia dụng phát sinh lỗi kỹ thuật ẩn trong 24–48 giờ được hỗ trợ hoàn trả.</li>
+          </ol>
+        </div>
+
+        <label id="consign-accept-label" class="flex items-start gap-3 p-4 rounded-2xl border-2 border-slate-200 hover:border-ecoGreen bg-white cursor-pointer select-none transition-colors">
+          <input id="consign-modal-accept-checkbox" type="checkbox" onchange="toggleConsignAcceptState()" class="mt-0.5 w-4 h-4 rounded border-slate-300 text-ecoGreen focus:ring-ecoGreen cursor-pointer shrink-0" />
+          <span class="text-xs sm:text-sm font-semibold text-brandBlueDark leading-snug">
+            Tôi đã đọc kỹ và hoàn toàn <strong class="text-ecoGreen">chấp nhận toàn bộ Điều khoản Ký gửi</strong> của EcoSwap Campus Đại học Huế.
+          </span>
+        </label>
+      </div>
+
+      <div class="px-6 py-4 border-t border-slate-200 bg-white flex flex-col-reverse sm:flex-row items-center justify-end gap-2.5">
+        <button type="button" onclick="closeConsignTermsModal()" class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs cursor-pointer">
+          Quay lại chỉnh sửa
+        </button>
+        <button id="consign-modal-confirm-btn" type="button" onclick="confirmAndSubmitConsign()" disabled class="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-slate-300 text-slate-500 font-bold text-xs transition-colors flex items-center justify-center gap-2 cursor-not-allowed">
+          <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+          <span id="consign-modal-confirm-label">Chấp nhận & Đăng Ký Gửi Ngay</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL 8: XEM PHÓNG TO ẢNH THỰC TẾ SẢN PHẨM ================= -->
+  <div id="photo-lightbox-modal" onclick="closePhotoLightbox()" class="fixed inset-0 z-[90] hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm">
+    <div onclick="event.stopPropagation()" class="relative max-w-3xl w-full bg-white rounded-3xl overflow-hidden shadow-modal border border-sky-100">
+      <div class="px-5 py-3.5 bg-surface border-b border-slate-200 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2 min-w-0">
+          <span id="lightbox-badge" class="px-2 py-0.5 rounded-full bg-ecoSoft text-ecoGreen text-[10px] font-extrabold shrink-0">📸 ẢNH THỰC TẾ</span>
+          <h4 id="lightbox-title" class="font-display font-bold text-sm text-brandBlueDark truncate">Ảnh sản phẩm</h4>
+        </div>
+        <button type="button" onclick="closePhotoLightbox()" class="p-1.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-slate-600 cursor-pointer shrink-0">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div id="lightbox-visual-wrap" class="bg-slate-100 flex items-center justify-center min-h-[260px] max-h-[75vh] overflow-hidden">
+        <img id="lightbox-img" src="" alt="Ảnh thực tế sản phẩm" referrerpolicy="no-referrer" class="max-h-[75vh] w-auto max-w-full object-contain" />
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= CART DRAWER (GIỎ HÀNG KTX) ================= -->
+  <div id="cart-backdrop" onclick="toggleCartDrawer(false)" class="fixed inset-0 z-[65] hidden bg-brandBlueDark/45 backdrop-blur-sm"></div>
+  <aside id="cart-drawer" class="fixed top-0 right-0 z-[66] h-full w-full max-w-md bg-white shadow-modal transform translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between bg-surface">
+      <div class="flex items-center gap-2">
+        <i data-lucide="shopping-bag" class="w-5 h-5 text-brandBlue"></i>
+        <h3 class="font-display font-extrabold text-base text-brandBlueDark">Giỏ hàng KTX</h3>
+      </div>
+      <button type="button" onclick="toggleCartDrawer(false)" class="p-2 rounded-xl hover:bg-slate-200 cursor-pointer">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+    </div>
+
+    <div id="cart-items-container" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
+
+    <div class="p-5 border-t border-slate-200 bg-surface space-y-3">
+      <div class="grid grid-cols-2 gap-2.5 text-xs">
+        <div>
+          <label class="block font-bold text-slate-600 mb-1">Nhận tại cụm KTX</label>
+          <select id="checkout-ktx" class="w-full px-2.5 py-2 rounded-xl border border-slate-200 bg-white font-semibold text-slate-700">
+            <option value="KTX Trường Bia">KTX Trường Bia</option>
+            <option value="KTX Đống Đa">KTX Đống Đa</option>
+            <option value="KTX Tây Lộc">KTX Tây Lộc</option>
+            <option value="KTX Ngô Quyền">KTX Ngô Quyền</option>
+          </select>
+        </div>
+        <div>
+          <label class="block font-bold text-slate-600 mb-1">Số phòng nhận</label>
+          <input id="checkout-room" type="text" value="A105" placeholder="VD: A105" class="w-full px-2.5 py-2 rounded-xl border border-slate-200 bg-white font-semibold text-slate-700" />
+        </div>
+      </div>
+
+      <div>
+        <label class="block text-xs font-bold text-slate-600 mb-1">Hình thức thanh toán</label>
+        <select id="checkout-payment" onchange="renderCartDrawer()" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-semibold text-slate-700">
+          <option value="COD">COD (Đồng kiểm cùng CTV rồi thanh toán)</option>
+          <option value="Escrow">Ví Escrow giữ tiền hộ (An toàn nhất)</option>
+        </select>
+      </div>
+
+      <div id="bom-warning-box" class="hidden p-2.5 rounded-xl bg-amber-50 border border-amber-200 text-[11px] text-amber-900">
+        ⚠️ Đơn từ <strong>300.000đ</strong> trở lên khuyến nghị cọc nhẹ <strong>20.000đ</strong> qua CTV để giữ đồ chống bom hàng.
+      </div>
+
+      <div class="space-y-1 text-xs">
+        <div class="flex justify-between text-slate-500"><span>Tạm tính hàng hóa</span><span id="cart-subtotal">0đ</span></div>
+        <div class="flex justify-between text-slate-500"><span>Phí giao KTX cố định</span><span id="cart-shipping">5.000đ</span></div>
+        <div class="flex justify-between text-sm font-extrabold text-brandBlueDark pt-1.5 border-t border-slate-200">
+          <span>Tổng thanh toán</span>
+          <span id="cart-total" class="text-ecoGreen">0đ</span>
+        </div>
+      </div>
+
+      <button type="button" onclick="handleCheckout()" class="w-full py-3 rounded-xl bg-brandBlue hover:bg-brandBlueDark text-white font-bold text-sm shadow-glowBlue cursor-pointer transition-colors">
+        Xác nhận Đặt Hàng KTX
+      </button>
+    </div>
+  </aside>
+
+  <!-- ================= JAVASCRIPT LOGIC ================= -->
+  <script>
+    // 1. TIỆN ÍCH AN TOÀN & ĐỊNH DẠNG
+    function safeCreateIcons() {
+      try {
+        if (window.lucide && typeof window.lucide.createIcons === 'function') {
+          window.lucide.createIcons();
+        }
+      } catch (err) {
+        console.warn('Không thể khởi tạo Lucide icons:', err);
+      }
+    }
+
+    function formatVND(amount) {
+      const n = Number(amount) || 0;
+      return n.toLocaleString('vi-VN') + 'đ';
+    }
+
+    function escapeHtml(text) {
+      return String(text || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    // Tự động che SĐT Việt Nam để bảo vệ giao dịch nội sàn
+    function maskPhoneNumbers(text) {
+      return String(text || '').replace(/(\+?84|0)(\d[\s.\-]?){8,9}\d/g, (match) => {
+        const digits = match.replace(/\D/g, '');
+        return digits.slice(0, 3) + '***[đã che bảo mật]';
+      });
+    }
+
+    // Sao chép clipboard an toàn bằng document.execCommand('copy')
+    function copyToClipboard(text, successMsg = 'Đã sao chép!') {
+      try {
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.focus();
+        textarea.select();
+        const ok = document.execCommand('copy');
+        document.body.removeChild(textarea);
+        if (ok) showToast(successMsg, 'success');
+        else showToast('Trình duyệt không cho phép sao chép tự động.', 'warning');
+      } catch (err) {
+        showToast('Không thể sao chép tự động.', 'warning');
+      }
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      if (!container) return;
+      const styles = {
+        success: 'bg-ecoGreen text-white border-emerald-400',
+        warning: 'bg-amber-500 text-white border-amber-300',
+        error: 'bg-rose-600 text-white border-rose-400',
+        info: 'bg-brandBlue text-white border-sky-400'
+      };
+      const icons = { success: '✅', warning: '⚠️', error: '🚨', info: 'ℹ️' };
+      const toast = document.createElement('div');
+      toast.className = `pointer-events-auto flex items-start gap-2.5 px-4 py-3 rounded-2xl border shadow-modal text-xs font-semibold transition-all duration-300 translate-x-6 opacity-0 ${styles[type] || styles.info}`;
+      toast.innerHTML = `<span class="text-sm leading-none">${icons[type] || 'ℹ️'}</span><span class="leading-snug">${escapeHtml(message)}</span>`;
+      container.appendChild(toast);
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-x-6', 'opacity-0');
+      });
+      setTimeout(() => {
+        toast.classList.add('translate-x-6', 'opacity-0');
+        setTimeout(() => toast.remove(), 320);
+      }, 3400);
+    }
+
+    // 2. DỮ LIỆU ĐỒ HỌA SVG MINH HỌA SẢN PHẨM (Tải siêu nhanh, không bao giờ lỗi ảnh)
+    const PRODUCT_SVGS = {
+      books: `<svg viewBox="0 0 240 160" class="w-full h-full" xmlns="http://www.w3.org/2000/svg"><rect width="240" height="160" fill="#EDF4FF"/><circle cx="195" cy="36" r="24" fill="#FBBF24" opacity="0.22"/><g transform="translate(52,32)"><rect x="10" y="72" width="120" height="22" rx="5" fill="#154C96"/><rect x="18" y="76" width="104" height="14" rx="2" fill="#FFFFFF" opacity="0.9"/><rect x="4" y="48" width="124" height="22" rx="5" fill="#16A34A"/><rect x="12" y="52" width="90" height="14" rx="2" fill="#DCFCE7"/><rect x="18" y="24" width="112" height="22" rx="5" fill="#F59E0B"/><rect x="24" y="28" width="84" height="14" rx="2" fill="#FFFBEB"/><path d="M98 16l10 0l0 24l-5-4l-5 4z" fill="#EF4444"/></g></svg>`,
+      fan: `<svg viewBox="0 0 240 160" class="w-full h-full" xmlns="http://www.w3.org/2000/svg"><rect width="240" height="160" fill="#EAFBF0"/><circle cx="52" cy="40" r="26" fill="#2170CC" opacity="0.12"/><g transform="translate(120,76)"><rect x="-26" y="56" width="52" height="10" rx="5" fill="#154C96"/><rect x="-6" y="16" width="12" height="44" rx="4" fill="#1D63B8"/><circle cx="0" cy="-14" r="36" fill="#FFFFFF" stroke="#154C96" stroke-width="4"/><circle cx="0" cy="-14" r="27" fill="none" stroke="#16A34A" stroke-width="2" stroke-dasharray="4 4"/><ellipse cx="0" cy="-29" rx="7" ry="13" fill="#22C55E"/><ellipse cx="-13" cy="-6" rx="7" ry="13" transform="rotate(-120 -13 -6)" fill="#22C55E"/><ellipse cx="13" cy="-6" rx="7" ry="13" transform="rotate(120 13 -6)" fill="#22C55E"/><circle cx="0" cy="-14" r="7" fill="#FBBF24" stroke="#154C96" stroke-width="2.5"/></g></svg>`,
+      kettle: `<svg viewBox="0 0 240 160" class="w-full h-full" xmlns="http://www.w3.org/2000/svg"><rect width="240" height="160" fill="#FFF8E6"/><circle cx="190" cy="120" r="28" fill="#16A34A" opacity="0.12"/><g transform="translate(76,34)"><path d="M20 96h60l-6-58H26z" fill="#154C96"/><path d="M32 42h36l4 48H28z" fill="#3B82F6" opacity="0.45"/><path d="M26 38h48v-7a12 12 0 0 0-12-12H38a12 12 0 0 0-12 12z" fill="#0E366D"/><path d="M76 48h16a10 10 0 0 1 10 10v16a10 10 0 0 1-10 10H78" fill="none" stroke="#0E366D" stroke-width="7" stroke-linecap="round"/><path d="M22 48L10 42l8 16z" fill="#154C96"/><rect x="14" y="96" width="72" height="8" rx="4" fill="#F59E0B"/></g></svg>`,
+      lamp: `<svg viewBox="0 0 240 160" class="w-full h-full" xmlns="http://www.w3.org/2000/svg"><rect width="240" height="160" fill="#EDF4FF"/><polygon points="116,64 62,134 166,134" fill="#FDE047" opacity="0.30"/><g transform="translate(82,22)"><rect x="28" y="106" width="58" height="10" rx="5" fill="#154C96"/><path d="M62 106 L82 62 L44 36" fill="none" stroke="#1D63B8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="82" cy="62" r="5" fill="#FBBF24"/><path d="M22 36 L60 22 L54 46 L14 50 Z" fill="#16A34A"/><ellipse cx="34" cy="48" rx="16" ry="5" fill="#FDE047"/></g></svg>`,
+      desk: `<svg viewBox="0 0 240 160" class="w-full h-full" xmlns="http://www.w3.org/2000/svg"><rect width="240" height="160" fill="#EAFBF0"/><g transform="translate(42,46)"><rect x="18" y="34" width="10" height="54" rx="3" transform="skewX(-8)" fill="#154C96"/><rect x="132" y="34" width="10" height="54" rx="3" transform="skewX(8)" fill="#154C96"/><polygon points="12,34 146,34 134,12 24,12" fill="#F59E0B"/><polygon points="12,34 146,34 146,42 12,42" fill="#D97706"/><rect x="52" y="18" width="54" height="5" rx="2.5" fill="#FFFBEB" opacity="0.8"/></g></svg>`,
+      bike: `<svg viewBox="0 0 240 160" class="w-full h-full" xmlns="http://www.w3.org/2000/svg"><rect width="240" height="160" fill="#EDF4FF"/><g transform="translate(40,42)"><circle cx="34" cy="64" r="24" fill="#FFFFFF" stroke="#154C96" stroke-width="5"/><circle cx="126" cy="64" r="24" fill="#FFFFFF" stroke="#154C96" stroke-width="5"/><path d="M34 64 L68 34 L106 34 L126 64 M68 34 L76 64 L34 64 M106 34 L100 18 L114 16" fill="none" stroke="#16A34A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><rect x="54" y="20" width="22" height="6" rx="3" fill="#F59E0B"/><circle cx="76" cy="64" r="6" fill="#FBBF24"/></g></svg>`,
+      pot: `<svg viewBox="0 0 240 160" class="w-full h-full" xmlns="http://www.w3.org/2000/svg"><rect width="240" height="160" fill="#FFF8E6"/><g transform="translate(62,48)"><rect x="18" y="28" width="80" height="46" rx="10" fill="#154C96"/><rect x="24" y="34" width="68" height="30" rx="6" fill="#2170CC" opacity="0.5"/><rect x="6" y="34" width="14" height="8" rx="4" fill="#0E366D"/><rect x="96" y="34" width="14" height="8" rx="4" fill="#0E366D"/><path d="M22 28 Q58 6 94 28 Z" fill="#16A34A"/><circle cx="58" cy="12" r="5" fill="#FBBF24"/><path d="M44 0 Q48 -6 44 -12M60 2 Q64 -5 60 -11M74 0 Q78 -6 74 -12" stroke="#F59E0B" stroke-width="2.5" stroke-linecap="round" fill="none" opacity="0.7"/></g></svg>`,
+      calc: `<svg viewBox="0 0 240 160" class="w-full h-full" xmlns="http://www.w3.org/2000/svg"><rect width="240" height="160" fill="#EAFBF0"/><g transform="translate(82,20)"><rect x="0" y="0" width="76" height="120" rx="14" fill="#154C96"/><rect x="10" y="12" width="56" height="28" rx="6" fill="#DCFCE7"/><rect x="16" y="20" width="32" height="5" rx="2" fill="#16A34A"/><rect x="10" y="50" width="12" height="10" rx="3" fill="#FBBF24"/><rect x="26" y="50" width="12" height="10" rx="3" fill="#FFFFFF"/><rect x="42" y="50" width="12" height="10" rx="3" fill="#FFFFFF"/><rect x="58" y="50" width="8" height="10" rx="3" fill="#34D399"/><rect x="10" y="66" width="12" height="10" rx="3" fill="#FFFFFF"/><rect x="26" y="66" width="12" height="10" rx="3" fill="#FFFFFF"/><rect x="42" y="66" width="12" height="10" rx="3" fill="#FFFFFF"/><rect x="58" y="66" width="8" height="26" rx="3" fill="#F59E0B"/><rect x="10" y="82" width="12" height="10" rx="3" fill="#FFFFFF"/><rect x="26" y="82" width="12" height="10" rx="3" fill="#FFFFFF"/><rect x="42" y="82" width="12" height="10" rx="3" fill="#FFFFFF"/><rect x="10" y="98" width="28" height="10" rx="3" fill="#FFFFFF"/><rect x="42" y="98" width="24" height="10" rx="3" fill="#16A34A"/></g></svg>`
+    };
+
+    // 3. DANH SÁCH 4 ĐIỂM TRỰC CTV KTX ĐẠI HỌC HUẾ
+    const CTV_STATIONS = [
+      {
+        id: 'truong-bia',
+        ktx: 'KTX Trường Bia',
+        location: 'Sảnh A · Đường Hồ Đắc Di',
+        ctvName: 'Minh Quân',
+        initials: 'MQ',
+        phone: '0905 112 334',
+        hours: '08:00 – 19:30',
+        badgeColor: 'bg-brandBlue text-white'
+      },
+      {
+        id: 'dong-da',
+        ktx: 'KTX Đống Đa',
+        location: 'Sảnh Chính · Đường Đống Đa',
+        ctvName: 'Thảo Nhi',
+        initials: 'TN',
+        phone: '0914 223 344',
+        hours: '08:00 – 19:30',
+        badgeColor: 'bg-ecoGreen text-white'
+      },
+      {
+        id: 'tay-loc',
+        ktx: 'KTX Tây Lộc',
+        location: 'Điểm trực · Phường Tây Lộc',
+        ctvName: 'Quốc Bảo',
+        initials: 'QB',
+        phone: '0935 334 455',
+        hours: '08:00 – 19:30',
+        badgeColor: 'bg-brandGold text-white'
+      },
+      {
+        id: 'ngo-quyen',
+        ktx: 'KTX Ngô Quyền',
+        location: 'Điểm trực · Cụm ĐH Y Dược',
+        ctvName: 'Hoàng Yến',
+        initials: 'HY',
+        phone: '0988 445 566',
+        hours: '08:00 – 19:30',
+        badgeColor: 'bg-brandBlueLight text-white'
+      }
+    ];
+
+    // 4. NỘI DUNG 5 TRỤ CỘT ĐIỀU KHOẢN & BẢO VỆ
+    const POLICY_DATA = {
+      terms: {
+        metric: '12%',
+        metricLabel: 'Phí kiểm định & giao dịch trọn gói (chỉ thu khi bán được)',
+        color: 'text-brandBlue',
+        col1Title: 'Quyền lợi Người Mua',
+        col1Items: [
+          '<strong>Đồng kiểm thực tế</strong> tại sảnh KTX trước khi thanh toán.',
+          '<strong>Bảo hành 24–48h</strong> cho lỗi kỹ thuật ẩn của đồ điện gia dụng.',
+          '<strong>Miễn phí hoàn trả</strong> nếu món đồ sai khác ảnh/biên bản kiểm định.'
+        ],
+        col2Title: 'Trách nhiệm Người Bán',
+        col2Items: [
+          '<strong>Nguồn gốc hợp pháp</strong>, mô tả trung thực độ mới (%) và lỗi nhỏ.',
+          '<strong>Không mất phí ẩn</strong> nếu muốn rút đồ trước khi có người đặt.',
+          '<strong>Giải ngân nhanh</strong> ngay khi người mua xác nhận nhận hàng xong.'
+        ]
+      },
+      'anti-off': {
+        metric: '100%',
+        metricLabel: 'Tự động che SĐT/Zalo cá nhân trong bình luận & chat',
+        color: 'text-ecoGreen',
+        col1Title: 'Vì sao cấm giao dịch ngoài?',
+        col1Items: [
+          'Tránh rủi ro <strong>chuyển khoản trước rồi bị chặn</strong> liên lạc.',
+          'Tránh nhận hàng <strong>hỏng/chập điện</strong> không có biên bản kiểm định.',
+          'Giao dịch tự phát ngoài sàn <strong>không được Ví Escrow bảo vệ</strong>.'
+        ],
+        col2Title: 'Cơ chế bảo vệ tự động',
+        col2Items: [
+          'Bộ lọc <strong>che mọi định dạng SĐT</strong> ngay khi bình luận đăng tải.',
+          'Khuyến khích <strong>thương lượng trực tiếp trên web</strong> có lưu lịch sử.',
+          'Mọi khoản cọc/thanh toán đều gắn <strong>mã đối soát ECO-DHH</strong>.'
+        ]
+      },
+      'anti-ghost': {
+        metric: '12 giờ',
+        metricLabel: 'Thời hạn bàn giao đồ sau khi người mua chốt đơn',
+        color: 'text-brandGold',
+        col1Title: 'Xử lý hành vi đăng ảo',
+        col1Items: [
+          'Lần 1: <strong>Gắn nhãn cảnh báo</strong> độ phản hồi thấp trong 7 ngày.',
+          'Lần 2: <strong>Ẩn toàn bộ tin đăng</strong> và khóa quyền ký gửi 30 ngày.',
+          'Hủy đơn quá hạn tự động <strong>báo tin & hoàn cọc</strong> cho người mua.'
+        ],
+        col2Title: 'Ưu tiên người bán uy tín',
+        col2Items: [
+          'Đồ gửi sẵn tại bàn trực KTX nhận <strong>huy hiệu Uy tín xanh</strong>.',
+          'Ưu tiên hiển thị đầu trang và <strong>khớp đơn nhanh gấp 3 lần</strong>.',
+          'Cộng điểm lịch sử sạch cho sinh viên <strong>giao hàng đúng hẹn</strong>.'
+        ]
+      },
+      'anti-bomb': {
+        metric: '20.000đ',
+        metricLabel: 'Mức cọc nhẹ khuyến nghị cho đơn từ 300.000đ trở lên',
+        color: 'text-brandBlue',
+        col1Title: 'Bảo vệ người bán & CTV',
+        col1Items: [
+          'Gắn <strong>mã số sinh viên MSSV</strong> trên mỗi đơn đặt giao KTX.',
+          'Cảnh báo tự động với đơn giá trị cao để <strong>xác nhận lịch nhận</strong>.',
+          'Đơn bị bom không lý do sẽ bị <strong>tạm giới hạn đặt COD</strong>.'
+        ],
+        col2Title: 'Đảm bảo công bằng người mua',
+        col2Items: [
+          'Không mất tiền cọc nếu <strong>đồ sai mô tả hoặc hỏng khi test</strong>.',
+          'Đổi giờ nhận linh hoạt với CTV trong ca <strong>08:00 – 19:30</strong>.',
+          'Hỗ trợ <strong>hủy đơn miễn phí</strong> trước khi CTV rời điểm trực.'
+        ]
+      },
+      alumni: {
+        metric: '1 lần',
+        metricLabel: 'Bàn giao trọn gói tủ đồ khi tốt nghiệp — EcoSwap lo toàn bộ',
+        color: 'text-ecoGreen',
+        col1Title: 'Cựu sinh viên thanh lý nhanh',
+        col1Items: [
+          'Nhận gom <strong>trọn gói quạt, bàn học, nồi, sách</strong> ngay trước ngày rời Huế.',
+          'Theo dõi trạng thái bán online và <strong>nhận chuyển khoản từ xa</strong>.',
+          'Được lưu danh sách <strong>Alumni uy tín</strong> để chia sẻ giáo trình quý.'
+        ],
+        col2Title: 'Tân sinh viên hưởng lợi',
+        col2Items: [
+          'Mua sẵn combo phòng trọ <strong>tiết kiệm 50–70%</strong> ngay tuần nhập học.',
+          'Nhận kèm <strong>ghi chú học tập & kinh nghiệm</strong> từ anh chị khóa trên.',
+          'Kéo dài vòng đời đồ dùng, <strong>giảm rác thải nhựa trong KTX</strong>.'
+        ]
+      }
+    };
+
+    // 5. TRẠNG THÁI ỨNG DỤNG (STATE)
+    const state = {
+      currentUser: null,
+      pendingAction: null,
+      activeCategory: 'all',
+      activeKtxFilter: 'all',
+      searchQuery: '',
+      sortOrder: 'default',
+      activeDetailId: null,
+      activeNegotiateId: null,
+      activePolicyTab: 'terms',
+      activeCtvId: 'truong-bia',
+      lastReceiptData: null,
+      pendingConsignImage: null,
+      pendingConsignPayload: null,
+      welcomeDismissed: false,
+      cart: [],
+      tickets: [
+        {
+          code: 'TICKET-DHH-1042',
+          type: 'Góp ý cải thiện EcoSwap Campus',
+          contact: '0905***218',
+          message: 'Đề xuất mở thêm khung giờ trực bàn tiếp nhận đến 20:00 tại sảnh A KTX Trường Bia dịp cuối kỳ.',
+          time: 'Hôm nay, 09:15'
+        }
+      ],
+      ctvChats: {
+        'truong-bia': [
+          { sender: 'ctv', text: 'Chào bạn! Mình là Minh Quân, trực ca bàn A KTX Trường Bia (08:00–19:30). Mình có thể hỗ trợ kiểm định hoặc giao đơn hàng nào cho bạn ạ?', time: 'Đang trực' }
+        ],
+        'dong-da': [
+          { sender: 'ctv', text: 'Chào bạn! Mình là Thảo Nhi tại Sảnh Chính KTX Đống Đa. Cần check nhanh đồ ký gửi hay hẹn giờ nhận thì nhắn mình nhé!', time: 'Đang trực' }
+        ],
+        'tay-loc': [
+          { sender: 'ctv', text: 'Xin chào! Quốc Bảo trực điểm KTX Tây Lộc sẵn sàng hỗ trợ giao nhận đồ tận sảnh trong ~2 giờ.', time: 'Đang trực' }
+        ],
+        'ngo-quyen': [
+          { sender: 'ctv', text: 'Chào bạn! Hoàng Yến phụ trách cụm KTX Ngô Quyền (ĐH Y Dược). Có thắc mắc về đơn hàng bạn cứ gửi mã cho mình nhé!', time: 'Đang trực' }
+        ]
+      },
+      products: [
+        {
+          id: 101,
+          category: 'giao-trinh',
+          svgKey: 'books',
+          imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/7/7c/College_Textbooks.jpg',
+          fallbackUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/College_Textbooks.jpg?width=500',
+          tag: 'BÁN CHẠY',
+          name: 'Combo Giáo trình Kinh tế vi mô & Vĩ mô',
+          origPrice: 185000,
+          price: 85000,
+          condition: 90,
+          ktx: 'KTX Trường Bia',
+          seller: 'Lê Thu Hà (22K408011 · ĐH Kinh tế)',
+          trustLevel: 'trusted',
+          sellerScore: 'Đã xác thực · Gửi kho KTX',
+          inspectorNote: 'Đủ trang, không rách gáy, có highlight gọn gàng phần trọng tâm thi cuối kỳ.',
+          comments: [
+            { author: 'Trần Đức Mạnh', text: 'Combo này có kèm sách bài tập không bạn?', time: '2 giờ trước' }
+          ]
+        },
+        {
+          id: 102,
+          category: 'dien-gia-dung',
+          svgKey: 'fan',
+          imageUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/Phong_Lan_standing_electric_fan.jpg?width=500',
+          fallbackUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/Phong_Lan_standing_electric_fan.jpg',
+          tag: 'ĐÃ TEST ĐIỆN',
+          name: 'Quạt đứng Senko 3 cánh màu xám xanh',
+          origPrice: 460000,
+          price: 220000,
+          condition: 88,
+          ktx: 'KTX Đống Đa',
+          seller: 'Phạm Hoàng Nam (21T102045 · ĐH Khoa học)',
+          trustLevel: 'trusted',
+          sellerScore: 'Đã xác thực · Gửi kho KTX',
+          inspectorNote: 'Động cơ êm, 3 tốc độ gió và nút đảo chiều hoạt động tốt. Bảo hành test 48h.',
+          comments: []
+        },
+        {
+          id: 103,
+          category: 'dien-gia-dung',
+          svgKey: 'kettle',
+          imageUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/Electric_kettle_Petra.jpg?width=500',
+          fallbackUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/Electric_kettle_Petra.jpg',
+          tag: 'SẴN SẢNH',
+          name: 'Ấm siêu tốc Sunhouse 1.8L inox',
+          origPrice: 210000,
+          price: 95000,
+          condition: 86,
+          ktx: 'KTX Tây Lộc',
+          seller: 'Nguyễn Mỹ Linh (23F751019 · ĐH Ngoại ngữ)',
+          trustLevel: 'trusted',
+          sellerScore: 'Đã xác thực · Gửi kho KTX',
+          inspectorNote: 'Tự ngắt khi sôi chuẩn xác, đáy sạch ít cặn vôi, dây nguồn nguyên vẹn.',
+          comments: []
+        },
+        {
+          id: 104,
+          category: 'dien-gia-dung',
+          svgKey: 'lamp',
+          imageUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/A_3M_Desk_Lamp.jpg?width=500',
+          fallbackUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/A_3M_Desk_Lamp.jpg',
+          tag: 'TIẾT KIỆM',
+          name: 'Đèn học chống cận Rạng Đông LED',
+          origPrice: 240000,
+          price: 110000,
+          condition: 94,
+          ktx: 'KTX Ngô Quyền',
+          seller: 'Đặng Quốc Huy (22Y201088 · ĐH Y - Dược)',
+          trustLevel: 'trusted',
+          sellerScore: 'Đã xác thực · Gửi kho KTX',
+          inspectorNote: 'Ánh sáng vàng dịu không nhấp nháy, cổ đèn gập xoay linh hoạt.',
+          comments: []
+        },
+        {
+          id: 105,
+          category: 'noi-that',
+          svgKey: 'desk',
+          imageUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/Wooden_table_with_notebook.jpg?width=500',
+          fallbackUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/Wooden_table_with_notebook.jpg',
+          tag: 'GỌN PHÒNG',
+          name: 'Bàn học gấp gọn gỗ sồi 60×40cm',
+          origPrice: 165000,
+          price: 70000,
+          condition: 84,
+          ktx: 'KTX Trường Bia',
+          seller: 'Võ Thị Ngọc Anh (22L501032 · ĐH Luật)',
+          trustLevel: 'moderate',
+          sellerScore: 'Đang giữ tại phòng KTX',
+          inspectorNote: 'Mặt bàn phẳng không cong vênh, bản lề thép gập mở chắc chắn.',
+          comments: []
+        },
+        {
+          id: 106,
+          category: 'phuong-tien',
+          svgKey: 'bike',
+          imageUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/Peugeot_bicycle,_turquoise.jpg?width=500',
+          fallbackUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/Peugeot_bicycle,_turquoise.jpg',
+          tag: 'ƯU ĐÃI LỚN',
+          name: 'Xe đạp thể thao sinh viên màu xanh ngọc',
+          origPrice: 1950000,
+          price: 820000,
+          condition: 82,
+          ktx: 'KTX Đống Đa',
+          seller: 'Huỳnh Tấn Phát (20S104015 · Alumni ĐH Sư phạm)',
+          trustLevel: 'trusted',
+          sellerScore: 'Cựu SV · Đã kiểm định',
+          inspectorNote: 'Lốp trước sau còn mới, phanh ăn, tặng kèm khóa dây an toàn.',
+          comments: []
+        },
+        {
+          id: 107,
+          category: 'noi-that',
+          svgKey: 'pot',
+          imageUrl: 'https://live.staticflickr.com/4089/5022869499_b3bcfb71d0_o.jpg',
+          fallbackUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/Hahn_16cm_Saucepan.jpg?width=500',
+          tag: 'COMBO TRỌ',
+          name: 'Bộ nồi inox mini sinh viên (2 món + nắp)',
+          origPrice: 280000,
+          price: 125000,
+          condition: 87,
+          ktx: 'KTX Tây Lộc',
+          seller: 'Ngô Bảo Trâm (23N302067 · ĐH Nông Lâm)',
+          trustLevel: 'moderate',
+          sellerScore: 'Đang giữ tại phòng KTX',
+          inspectorNote: 'Phù hợp bếp từ và bếp điện đơn, quai cầm cách nhiệt chắc tay.',
+          comments: []
+        },
+        {
+          id: 108,
+          category: 'phuong-tien',
+          svgKey: 'calc',
+          imageUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/Fx-991EX.jpg?width=500',
+          fallbackUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/Fx-991EX.jpg',
+          tag: 'MỚI 95%',
+          name: 'Máy tính cầm tay Casio fx-580VN X',
+          origPrice: 680000,
+          price: 365000,
+          condition: 95,
+          ktx: 'KTX Ngô Quyền',
+          seller: 'Trịnh Khắc Tùng (21Y109044 · ĐH Y - Dược)',
+          trustLevel: 'trusted',
+          sellerScore: 'Đã xác thực · Gửi kho KTX',
+          inspectorNote: 'Tem chính hãng rõ nét, màn hình sắc nét, phím bấm nhạy không liệt.',
+          comments: []
+        }
+      ]
+    };
+
+    // Ảnh thực tế dự phòng theo từng danh mục cho đơn ký gửi mới chưa tải ảnh riêng
+    const CATEGORY_DEFAULT_PHOTOS = {
+      'giao-trinh': 'https://upload.wikimedia.org/wikipedia/commons/7/7c/College_Textbooks.jpg',
+      'dien-gia-dung': 'https://commons.wikimedia.org/wiki/Special:FilePath/Phong_Lan_standing_electric_fan.jpg?width=500',
+      'noi-that': 'https://commons.wikimedia.org/wiki/Special:FilePath/Wooden_table_with_notebook.jpg?width=500',
+      'phuong-tien': 'https://commons.wikimedia.org/wiki/Special:FilePath/Fx-991EX.jpg?width=500'
+    };
+
+    // 6. HIỂN THỊ SẢN PHẨM & BỘ LỌC (ƯU TIÊN ẢNH CHỤP THỰC TẾ + DỰ PHÒNG 2 LỚP AN TOÀN)
+    function handleProductImageError(imgEl, svgKey) {
+      if (!imgEl || !imgEl.parentNode) return;
+      // Thử tải URL dự phòng 1 lần trước khi chuyển sang đồ họa SVG sắc nét
+      const fallbackUrl = imgEl.getAttribute('data-fallback-url');
+      if (fallbackUrl && !imgEl.dataset.retried) {
+        imgEl.dataset.retried = '1';
+        imgEl.src = fallbackUrl;
+        return;
+      }
+      const parentBox = imgEl.parentNode;
+      const badge = parentBox.querySelector('.photo-status-badge');
+      if (badge) badge.textContent = '🎨 Minh họa kiểm định';
+      const fallbackSvg = PRODUCT_SVGS[svgKey] || PRODUCT_SVGS.books;
+      const wrapper = document.createElement('div');
+      wrapper.className = 'w-full h-full';
+      wrapper.innerHTML = fallbackSvg;
+      imgEl.replaceWith(wrapper);
+    }
+
+    function getProductVisualHtml(product, extraClass = '') {
+      const photoSrc = product.customImage || product.imageUrl;
+      const fallbackSrc = product.customImage ? '' : (product.fallbackUrl || '');
+      const safeSvgKey = escapeHtml(product.svgKey || 'books');
+      if (photoSrc) {
+        return `<img src="${escapeHtml(photoSrc)}" data-fallback-url="${escapeHtml(fallbackSrc)}" alt="${escapeHtml(product.name)}" loading="lazy" referrerpolicy="no-referrer" class="w-full h-full object-cover bg-slate-100 ${extraClass}" onerror="handleProductImageError(this, '${safeSvgKey}')" />`;
+      }
+      return PRODUCT_SVGS[product.svgKey] || PRODUCT_SVGS.books;
+    }
+
+    function openPhotoLightboxById(id) {
+      const product = state.products.find(x => x.id === id);
+      if (!product) return;
+      const modal = document.getElementById('photo-lightbox-modal');
+      const wrap = document.getElementById('lightbox-visual-wrap');
+      const titleEl = document.getElementById('lightbox-title');
+      const badgeEl = document.getElementById('lightbox-badge');
+      if (!modal || !wrap) return;
+
+      const photoSrc = product.customImage || product.imageUrl || '';
+      const fallbackSrc = product.customImage ? '' : (product.fallbackUrl || '');
+      if (titleEl) titleEl.textContent = product.name;
+
+      if (photoSrc) {
+        if (badgeEl) badgeEl.textContent = '📸 ẢNH THỰC TẾ';
+        wrap.innerHTML = `<img id="lightbox-img" src="${escapeHtml(photoSrc)}" data-fallback-url="${escapeHtml(fallbackSrc)}" alt="${escapeHtml(product.name)}" referrerpolicy="no-referrer" class="max-h-[75vh] w-auto max-w-full object-contain" />`;
+        const img = wrap.querySelector('#lightbox-img');
+        img.onerror = function () {
+          if (fallbackSrc && !this.dataset.retried) {
+            this.dataset.retried = '1';
+            this.src = fallbackSrc;
+            return;
+          }
+          if (badgeEl) badgeEl.textContent = '🎨 MINH HỌA SẢN PHẨM';
+          wrap.innerHTML = `<div class="w-full max-w-md p-6">${PRODUCT_SVGS[product.svgKey] || PRODUCT_SVGS.books}</div>`;
+        };
+      } else {
+        if (badgeEl) badgeEl.textContent = '🎨 MINH HỌA SẢN PHẨM';
+        wrap.innerHTML = `<div class="w-full max-w-md p-6">${PRODUCT_SVGS[product.svgKey] || PRODUCT_SVGS.books}</div>`;
+      }
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      safeCreateIcons();
+    }
+
+    function closePhotoLightbox() {
+      const modal = document.getElementById('photo-lightbox-modal');
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById('product-grid');
+      const empty = document.getElementById('empty-product-state');
+      const countLabel = document.getElementById('product-count-label');
+
+      let list = state.products.filter(p => {
+        const matchCat = state.activeCategory === 'all' || p.category === state.activeCategory;
+        const matchKtx = state.activeKtxFilter === 'all' || p.ktx === state.activeKtxFilter;
+        const q = state.searchQuery.toLowerCase();
+        const matchQ = !q || p.name.toLowerCase().includes(q) || p.ktx.toLowerCase().includes(q) || p.seller.toLowerCase().includes(q);
+        return matchCat && matchKtx && matchQ;
+      });
+
+      if (state.sortOrder === 'price-asc') list.sort((a, b) => a.price - b.price);
+      else if (state.sortOrder === 'price-desc') list.sort((a, b) => b.price - a.price);
+      else if (state.sortOrder === 'cond-desc') list.sort((a, b) => b.condition - a.condition);
+
+      countLabel.textContent = list.length;
+
+      if (!list.length) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+      empty.classList.add('hidden');
+
+      grid.innerHTML = list.map(p => {
+        const discount = Math.max(0, Math.round((1 - p.price / p.origPrice) * 100));
+        const trustBadge = p.trustLevel === 'trusted'
+          ? `<span class="px-2.5 py-1 rounded-full bg-ecoGreen text-white text-[10px] font-bold shadow-sm">✓ Uy tín KTX</span>`
+          : `<span class="px-2.5 py-1 rounded-full bg-white/95 text-brandBlue border border-sky-200 text-[10px] font-bold">Mới đăng</span>`;
+
+        return `
+          <article class="bg-white rounded-3xl border border-slate-200/90 hover:border-brandBlue/40 shadow-soft hover:shadow-card overflow-hidden flex flex-col transition-all duration-200 hover:-translate-y-1 group">
+            <div class="relative h-48 overflow-hidden cursor-pointer bg-slate-100" onclick="openDetailModal(${p.id})">
+              ${getProductVisualHtml(p, 'group-hover:scale-105 transition-transform duration-300')}
+              <div class="absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-slate-900/45 to-transparent pointer-events-none"></div>
+              <div class="absolute top-3 left-3 flex items-center gap-1.5">
+                ${trustBadge}
+              </div>
+              <div class="absolute top-3 right-3 px-2 py-1 rounded-full bg-brandGoldBright text-brandBlueDark text-[10px] font-extrabold shadow-sm">
+                -${discount}%
+              </div>
+              <div class="photo-status-badge absolute bottom-2.5 left-3 px-2 py-0.5 rounded-full bg-slate-900/65 backdrop-blur-sm text-white text-[10px] font-semibold">
+                📸 Ảnh thực tế
+              </div>
+            </div>
+
+            <div class="p-4 flex-1 flex flex-col">
+              <div class="flex items-center justify-between text-[11px] font-semibold text-slate-500 mb-1">
+                <span>📍 ${escapeHtml(p.ktx)}</span>
+                <span class="text-ecoGreen font-bold">Mới ${p.condition}%</span>
+              </div>
+
+              <h3 onclick="openDetailModal(${p.id})" class="font-display font-bold text-sm sm:text-[15px] text-brandBlueDark leading-snug line-clamp-2 cursor-pointer group-hover:text-brandBlue transition-colors">
+                ${escapeHtml(p.name)}
+              </h3>
+
+              <div class="mt-2.5 flex items-baseline gap-2">
+                <span class="font-display font-extrabold text-lg text-ecoGreen">${formatVND(p.price)}</span>
+                <span class="text-xs text-slate-400 line-through">${formatVND(p.origPrice)}</span>
+              </div>
+
+              <div class="mt-auto pt-3.5 grid grid-cols-2 gap-2">
+                <button type="button" onclick="openNegotiateModal(${p.id})" class="py-2 rounded-xl bg-skySoft hover:bg-sky-100 text-brandBlue text-xs font-bold transition-colors cursor-pointer">
+                  Thương lượng
+                </button>
+                <button type="button" onclick="addToCart(${p.id})" class="py-2 rounded-xl bg-brandBlue hover:bg-brandBlueDark text-white text-xs font-bold transition-colors cursor-pointer">
+                  + Thêm giỏ
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function setCategoryFilter(cat) {
+      state.activeCategory = cat;
+      document.querySelectorAll('.cat-pill').forEach(btn => {
+        if (btn.dataset.cat === cat) {
+          btn.classList.add('filter-pill-active');
+          btn.classList.remove('bg-white', 'text-slate-600');
+        } else {
+          btn.classList.remove('filter-pill-active');
+          btn.classList.add('bg-white', 'text-slate-600');
+        }
+      });
+      renderProducts();
+    }
+
+    function applyFilters() {
+      state.searchQuery = document.getElementById('search-input').value.trim();
+      state.activeKtxFilter = document.getElementById('ktx-filter').value;
+      state.sortOrder = document.getElementById('sort-filter').value;
+      renderProducts();
+    }
+
+    function resetFilters() {
+      document.getElementById('search-input').value = '';
+      document.getElementById('ktx-filter').value = 'all';
+      document.getElementById('sort-filter').value = 'default';
+      state.searchQuery = '';
+      state.activeKtxFilter = 'all';
+      state.sortOrder = 'default';
+      setCategoryFilter('all');
+    }
+
+    // 7. XÁC THỰC SINH VIÊN
+    function openAuthModal(pendingAction = null) {
+      state.pendingAction = pendingAction;
+      const modal = document.getElementById('auth-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeAuthModal() {
+      const modal = document.getElementById('auth-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function loginDemoAccount() {
+      state.currentUser = {
+        name: 'Nguyễn Minh Anh',
+        mssv: '23K4080123',
+        phone: '0905678912',
+        email: '23k4080123@hueuni.edu.vn',
+        school: 'ĐH Kinh tế',
+        ktx: 'KTX Trường Bia'
+      };
+      updateAuthUI();
+      closeAuthModal();
+      showToast('Đã đăng nhập nhanh tài khoản SV Demo (Nguyễn Minh Anh)!', 'success');
+      runPendingAction();
+    }
+
+    function handleAuthSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('auth-name').value.trim();
+      const mssv = document.getElementById('auth-mssv').value.trim().toUpperCase();
+      const phone = document.getElementById('auth-phone').value.trim();
+      const school = document.getElementById('auth-school').value;
+      const ktx = document.getElementById('auth-ktx').value;
+
+      if (!name || !mssv || !phone) {
+        showToast('Vui lòng nhập đầy đủ họ tên, MSSV và SĐT!', 'warning');
+        return;
+      }
+
+      state.currentUser = { name, mssv, phone, school, ktx };
+      updateAuthUI();
+      closeAuthModal();
+      showToast(`Chào mừng ${name} (${mssv}) đã tham gia EcoSwap Campus!`, 'success');
+      runPendingAction();
+    }
+
+    function runPendingAction() {
+      if (!state.pendingAction) return;
+      const action = state.pendingAction;
+      state.pendingAction = null;
+      if (action.type === 'addCart') addToCart(action.id);
+      else if (action.type === 'negotiate') openNegotiateModal(action.id);
+      else if (action.type === 'scrollSell') document.getElementById('dang-ky-gui').scrollIntoView({ behavior: 'smooth' });
+      else if (action.type === 'submitConsign' && state.pendingConsignPayload) openConsignTermsModal(false);
+      else if (action.type === 'openCart') toggleCartDrawer(true);
+      else if (action.type === 'chatCtv') openCtvChatModal(action.ctvId);
+    }
+
+    function logoutUser() {
+      state.currentUser = null;
+      updateAuthUI();
+      showToast('Bạn đã đăng xuất tài khoản sinh viên.', 'info');
+    }
+
+    function updateAuthUI() {
+      const slot = document.getElementById('auth-header-slot');
+      if (!state.currentUser) {
+        slot.innerHTML = `
+          <button type="button" onclick="openAuthModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-goldSoft hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-bold transition-colors cursor-pointer">
+            <i data-lucide="user-check" class="w-4 h-4"></i>
+            <span class="hidden sm:inline">Đăng nhập SV</span>
+          </button>`;
+      } else {
+        const shortName = state.currentUser.name.split(' ').slice(-2).join(' ');
+        slot.innerHTML = `
+          <button type="button" onclick="logoutUser()" title="Bấm để đăng xuất (${escapeHtml(state.currentUser.mssv)})" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-skySoft hover:bg-sky-100 text-brandBlue border border-sky-200 text-xs font-bold cursor-pointer">
+            <span class="w-2 h-2 rounded-full bg-ecoGreen"></span>
+            <span class="max-w-[92px] truncate">${escapeHtml(shortName)}</span>
+          </button>`;
+        const ktxSelect = document.getElementById('checkout-ktx');
+        const consignKtx = document.getElementById('consign-ktx');
+        if (ktxSelect) ktxSelect.value = state.currentUser.ktx;
+        if (consignKtx) consignKtx.value = state.currentUser.ktx;
+      }
+      safeCreateIcons();
+    }
+
+    // 8. CHI TIẾT SẢN PHẨM & BÌNH LUẬN TỰ CHE SĐT
+    function openDetailModal(id) {
+      const p = state.products.find(x => x.id === id);
+      if (!p) return;
+      state.activeDetailId = id;
+      const body = document.getElementById('detail-modal-body');
+      const discount = Math.max(0, Math.round((1 - p.price / p.origPrice) * 100));
+
+      body.innerHTML = `
+        <div class="grid sm:grid-cols-2 gap-5 items-center">
+          <div class="relative rounded-2xl overflow-hidden border border-sky-100 h-52 sm:h-56 bg-slate-100 group cursor-zoom-in" onclick="openPhotoLightboxById(${p.id})">
+            ${getProductVisualHtml(p, 'group-hover:scale-105 transition-transform duration-300')}
+            <div class="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-full bg-slate-900/70 text-white text-[11px] font-bold backdrop-blur-sm">
+              🔍 Bấm xem ảnh lớn
+            </div>
+          </div>
+          <div class="space-y-2.5">
+            <div class="flex flex-wrap gap-1.5">
+              <span class="px-2.5 py-0.5 rounded-full bg-ecoSoft text-ecoGreen text-[11px] font-bold">${escapeHtml(p.sellerScore)}</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-goldSoft text-amber-800 text-[11px] font-bold">Tiết kiệm ${discount}%</span>
+            </div>
+            <h3 class="font-display font-extrabold text-lg text-brandBlueDark leading-snug">${escapeHtml(p.name)}</h3>
+            <div class="flex items-baseline gap-2.5">
+              <span class="font-display font-extrabold text-2xl text-ecoGreen">${formatVND(p.price)}</span>
+              <span class="text-sm text-slate-400 line-through">${formatVND(p.origPrice)}</span>
+            </div>
+            <div class="text-xs text-slate-600 space-y-1">
+              <div>📍 Điểm nhận: <strong>${escapeHtml(p.ktx)}</strong></div>
+              <div>👤 Người ký gửi: <strong>${escapeHtml(p.seller)}</strong></div>
+              <div>✨ Độ mới: <strong>${p.condition}%</strong></div>
+            </div>
+            <div class="pt-2 flex gap-2">
+              <button type="button" onclick="closeDetailModal(); openNegotiateModal(${p.id})" class="flex-1 py-2.5 rounded-xl bg-skySoft hover:bg-sky-100 text-brandBlue font-bold text-xs cursor-pointer">Thương lượng giá</button>
+              <button type="button" onclick="addToCart(${p.id}); closeDetailModal();" class="flex-1 py-2.5 rounded-xl bg-brandBlue hover:bg-brandBlueDark text-white font-bold text-xs cursor-pointer">Thêm giỏ KTX</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-ecoSoft/65 border border-emerald-200 text-xs text-slate-700 leading-relaxed">
+          <strong class="text-ecoGreenDark">📋 Ghi chú kiểm định của CTV:</strong> ${escapeHtml(p.inspectorNote)}
+        </div>
+
+        <div class="space-y-3">
+          <h4 class="font-display font-bold text-sm text-brandBlueDark">Hỏi đáp công khai (${p.comments.length})</h4>
+          <div id="detail-comments-list" class="space-y-2 max-h-40 overflow-y-auto">
+            ${p.comments.length ? p.comments.map(c => `
+              <div class="p-3 rounded-xl bg-surface border border-slate-200 text-xs">
+                <div class="flex justify-between font-bold text-brandBlue mb-0.5">
+                  <span>${escapeHtml(c.author)}</span>
+                  <span class="text-slate-400 font-normal">${escapeHtml(c.time)}</span>
+                </div>
+                <div class="text-slate-700">${escapeHtml(c.text)}</div>
+              </div>`).join('') : `<div class="text-xs text-slate-400 italic">Chưa có bình luận nào. Bạn hãy là người hỏi đầu tiên nhé!</div>`}
+          </div>
+          <form onsubmit="handleAddComment(event)" class="flex gap-2">
+            <input id="detail-comment-input" type="text" required placeholder="Hỏi tình trạng đồ (tự động che SĐT nếu nhập)..." class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-brandBlue/25" />
+            <button type="submit" class="px-4 py-2.5 rounded-xl bg-ecoGreen text-white font-bold text-xs cursor-pointer">Gửi</button>
+          </form>
+        </div>
+      `;
+
+      const modal = document.getElementById('detail-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeDetailModal() {
+      const modal = document.getElementById('detail-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function handleAddComment(e) {
+      e.preventDefault();
+      if (!state.currentUser) {
+        openAuthModal();
+        return;
+      }
+      const input = document.getElementById('detail-comment-input');
+      const raw = input.value.trim();
+      if (!raw) return;
+      const p = state.products.find(x => x.id === state.activeDetailId);
+      if (!p) return;
+
+      const filtered = maskPhoneNumbers(raw);
+      if (filtered !== raw) {
+        showToast('Hệ thống đã tự động ẩn SĐT để bảo vệ giao dịch nội sàn!', 'warning');
+      }
+      p.comments.push({
+        author: state.currentUser.name,
+        text: filtered,
+        time: 'Vừa xong'
+      });
+      openDetailModal(p.id);
+    }
+
+    // 9. THƯƠNG LƯỢNG GIÁ
+    function openNegotiateModal(id) {
+      if (!state.currentUser) {
+        openAuthModal({ type: 'negotiate', id });
+        return;
+      }
+      const p = state.products.find(x => x.id === id);
+      if (!p) return;
+      state.activeNegotiateId = id;
+      const suggest90 = Math.round((p.price * 0.9) / 1000) * 1000;
+      const suggest85 = Math.round((p.price * 0.85) / 1000) * 1000;
+
+      document.getElementById('negotiate-body').innerHTML = `
+        <div class="p-3.5 rounded-2xl bg-surface border border-slate-200 text-xs space-y-1">
+          <div class="font-bold text-brandBlueDark text-sm">${escapeHtml(p.name)}</div>
+          <div class="text-slate-500">Giá niêm yết hiện tại: <strong class="text-ecoGreen">${formatVND(p.price)}</strong></div>
+        </div>
+        <div class="flex gap-2">
+          <button type="button" onclick="document.getElementById('neg-price-input').value=${suggest90}" class="flex-1 py-2 rounded-xl bg-skySoft hover:bg-sky-100 text-brandBlue text-xs font-bold cursor-pointer">-10% (${formatVND(suggest90)})</button>
+          <button type="button" onclick="document.getElementById('neg-price-input').value=${suggest85}" class="flex-1 py-2 rounded-xl bg-ecoSoft hover:bg-emerald-100 text-ecoGreen text-xs font-bold cursor-pointer">-15% (${formatVND(suggest85)})</button>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Mức giá bạn đề xuất (VNĐ)</label>
+          <input id="neg-price-input" type="number" step="5000" min="${Math.round(p.price * 0.5)}" max="${p.price}" value="${suggest90}" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-bold text-brandBlue focus:outline-none focus:ring-2 focus:ring-brandBlue/25" />
+        </div>
+        <div id="neg-result" class="hidden p-3.5 rounded-2xl text-xs"></div>
+        <button type="button" onclick="submitNegotiation()" class="w-full py-3 rounded-xl bg-brandBlue hover:bg-brandBlueDark text-white font-bold text-sm cursor-pointer">
+          Gửi đề xuất giá
+        </button>
+      `;
+
+      const modal = document.getElementById('negotiate-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeNegotiateModal() {
+      const modal = document.getElementById('negotiate-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function submitNegotiation() {
+      const p = state.products.find(x => x.id === state.activeNegotiateId);
+      if (!p) return;
+      const offer = parseInt(document.getElementById('neg-price-input').value, 10);
+      const resBox = document.getElementById('neg-result');
+      resBox.classList.remove('hidden');
+
+      if (!offer || offer < p.price * 0.5) {
+        resBox.className = 'p-3.5 rounded-2xl text-xs bg-rose-50 border border-rose-200 text-rose-800';
+        resBox.innerHTML = 'Vui lòng đề xuất mức giá hợp lý (tối thiểu 50% giá niêm yết) để người bán phản hồi nhé.';
+        return;
+      }
+
+      if (offer >= p.price * 0.85) {
+        resBox.className = 'p-3.5 rounded-2xl text-xs bg-ecoSoft border border-emerald-200 text-emerald-900 space-y-2';
+        resBox.innerHTML = `
+          <div>🎉 <strong>Người bán đã đồng ý</strong> mức giá <strong>${formatVND(offer)}</strong>!</div>
+          <button type="button" onclick="applyNegotiatedCart(${p.id}, ${offer})" class="w-full py-2 rounded-xl bg-ecoGreen text-white font-bold cursor-pointer">Chốt vào giỏ hàng với giá ${formatVND(offer)}</button>
+        `;
+      } else {
+        const counter = Math.round((p.price * 0.9) / 1000) * 1000;
+        resBox.className = 'p-3.5 rounded-2xl text-xs bg-goldSoft border border-amber-200 text-amber-900 space-y-2';
+        resBox.innerHTML = `
+          <div>🤝 Người bán mong muốn giữ mức tốt nhất là <strong>${formatVND(counter)}</strong> (giảm 10%).</div>
+          <button type="button" onclick="applyNegotiatedCart(${p.id}, ${counter})" class="w-full py-2 rounded-xl bg-brandGold text-white font-bold cursor-pointer">Đồng ý giá ${formatVND(counter)} & Thêm giỏ</button>
+        `;
+      }
+    }
+
+    function applyNegotiatedCart(id, agreedPrice) {
+      addToCart(id, agreedPrice);
+      closeNegotiateModal();
+    }
+
+    // 10. GIỎ HÀNG KTX & THANH TOÁN
+    function addToCart(id, customPrice = null) {
+      if (!state.currentUser) {
+        openAuthModal({ type: 'addCart', id });
+        return;
+      }
+      const p = state.products.find(x => x.id === id);
+      if (!p) return;
+
+      const finalPrice = customPrice !== null ? customPrice : p.price;
+      const existing = state.cart.find(item => item.id === id);
+      if (existing) {
+        existing.price = finalPrice;
+        showToast(`Đã cập nhật giá "${p.name}" trong Giỏ KTX!`, 'info');
+      } else {
+        state.cart.push({
+          id: p.id,
+          name: p.name,
+          price: finalPrice,
+          origPrice: p.origPrice,
+          ktx: p.ktx,
+          svgKey: p.svgKey,
+          imageUrl: p.imageUrl,
+          customImage: p.customImage,
+          negotiated: customPrice !== null
+        });
+        showToast(`Đã thêm "${p.name}" vào Giỏ KTX!`, 'success');
+      }
+      renderCartDrawer();
+    }
+
+    function removeFromCart(id) {
+      state.cart = state.cart.filter(item => item.id !== id);
+      renderCartDrawer();
+    }
+
+    function toggleCartDrawer(open) {
+      const drawer = document.getElementById('cart-drawer');
+      const backdrop = document.getElementById('cart-backdrop');
+      if (open) {
+        renderCartDrawer();
+        backdrop.classList.remove('hidden');
+        drawer.classList.remove('translate-x-full');
+      } else {
+        backdrop.classList.add('hidden');
+        drawer.classList.add('translate-x-full');
+      }
+    }
+
+    function renderCartDrawer() {
+      const badge = document.getElementById('cart-badge-count');
+      const container = document.getElementById('cart-items-container');
+      const subtotalEl = document.getElementById('cart-subtotal');
+      const shippingEl = document.getElementById('cart-shipping');
+      const totalEl = document.getElementById('cart-total');
+      const bomWarning = document.getElementById('bom-warning-box');
+
+      badge.textContent = state.cart.length;
+
+      if (!state.cart.length) {
+        container.innerHTML = `<div class="text-center py-14 text-slate-400 text-xs space-y-2"><div class="text-4xl">🛒</div><div>Giỏ hàng KTX đang trống.<br/>Chọn một món đồ trên sàn để đặt giao tận sảnh nhé!</div></div>`;
+        subtotalEl.textContent = '0đ';
+        shippingEl.textContent = '0đ';
+        totalEl.textContent = '0đ';
+        bomWarning.classList.add('hidden');
+        return;
+      }
+
+      const subtotal = state.cart.reduce((s, item) => s + item.price, 0);
+      const shipping = 5000;
+      const total = subtotal + shipping;
+
+      subtotalEl.textContent = formatVND(subtotal);
+      shippingEl.textContent = formatVND(shipping);
+      totalEl.textContent = formatVND(total);
+
+      const payment = document.getElementById('checkout-payment').value;
+      if (subtotal >= 300000 && payment === 'COD') bomWarning.classList.remove('hidden');
+      else bomWarning.classList.add('hidden');
+
+      container.innerHTML = state.cart.map(item => `
+        <div class="flex gap-3 p-3 rounded-2xl bg-surface border border-slate-200 items-center">
+          <div class="w-16 h-16 rounded-xl overflow-hidden border border-sky-100 shrink-0">${getProductVisualHtml(item)}</div>
+          <div class="flex-1 min-w-0">
+            <div class="font-bold text-xs text-brandBlueDark truncate">${escapeHtml(item.name)}</div>
+            <div class="text-[11px] text-slate-500">📍 ${escapeHtml(item.ktx)}</div>
+            <div class="flex items-center gap-1.5 mt-0.5">
+              <span class="font-extrabold text-xs text-ecoGreen">${formatVND(item.price)}</span>
+              ${item.negotiated ? `<span class="px-1.5 py-0.5 rounded bg-goldSoft text-amber-800 text-[9px] font-bold">Đã thương lượng</span>` : ''}
+            </div>
+          </div>
+          <button type="button" onclick="removeFromCart(${item.id})" class="p-1.5 rounded-lg text-slate-400 hover:bg-rose-50 hover:text-rose-600 cursor-pointer" aria-label="Xóa">
+            <i data-lucide="trash-2" class="w-4 h-4"></i>
+          </button>
+        </div>
+      `).join('');
+      safeCreateIcons();
+    }
+
+    function handleCheckout() {
+      if (!state.currentUser) {
+        toggleCartDrawer(false);
+        openAuthModal({ type: 'openCart' });
+        return;
+      }
+      if (!state.cart.length) {
+        showToast('Giỏ hàng đang trống!', 'warning');
+        return;
+      }
+
+      const ktx = document.getElementById('checkout-ktx').value;
+      const room = document.getElementById('checkout-room').value.trim() || 'Sảnh chính';
+      const payment = document.getElementById('checkout-payment').value;
+      const subtotal = state.cart.reduce((s, item) => s + item.price, 0);
+      const total = subtotal + 5000;
+      const orderCode = 'ECO-DHH-' + Math.floor(1000 + Math.random() * 8999);
+      const station = CTV_STATIONS.find(c => c.ktx === ktx) || CTV_STATIONS[0];
+
+      state.lastReceiptData = {
+        orderCode,
+        buyer: `${state.currentUser.name} (${state.currentUser.mssv})`,
+        phone: state.currentUser.phone,
+        address: `${room}, ${ktx}`,
+        paymentText: payment === 'COD' ? 'COD (Đồng kiểm cùng CTV rồi thanh toán)' : 'Ví Escrow giữ tiền an toàn',
+        total,
+        station,
+        itemsText: state.cart.map(i => i.name).join(', ')
+      };
+
+      document.getElementById('receipt-code').textContent = orderCode;
+      document.getElementById('receipt-summary').innerHTML = `
+        <div><strong>Người nhận:</strong> ${escapeHtml(state.lastReceiptData.buyer)}</div>
+        <div><strong>SĐT/Zalo:</strong> ${escapeHtml(state.lastReceiptData.phone)}</div>
+        <div><strong>Địa chỉ KTX:</strong> ${escapeHtml(state.lastReceiptData.address)}</div>
+        <div><strong>Thanh toán:</strong> ${escapeHtml(state.lastReceiptData.paymentText)}</div>
+        <div><strong>Dự kiến giao:</strong> ~2 giờ bởi CTV trực ca ${escapeHtml(station.ctvName)} (${escapeHtml(station.ktx)})</div>
+        <div class="pt-2 mt-2 border-t border-slate-200 flex justify-between items-center text-sm font-extrabold">
+          <span class="text-ecoGreen">Tổng thanh toán</span>
+          <span class="text-ecoGreen">${formatVND(total)}</span>
+        </div>
+      `;
+      document.getElementById('receipt-chat-ctv-label').textContent = `Nhắn trực tiếp với CTV ${station.ctvName}`;
+
+      state.cart = [];
+      renderCartDrawer();
+      toggleCartDrawer(false);
+
+      const modal = document.getElementById('receipt-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      safeCreateIcons();
+    }
+
+    function closeReceiptModal() {
+      const modal = document.getElementById('receipt-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function copyReceiptMessage() {
+      if (!state.lastReceiptData) return;
+      const d = state.lastReceiptData;
+      const msg = `[EcoSwap Campus] Xác nhận đơn ${d.orderCode}\n• Người nhận: ${d.buyer}\n• Địa chỉ: ${d.address}\n• Sản phẩm: ${d.itemsText}\n• Tổng thanh toán: ${formatVND(d.total)} (${d.paymentText})`;
+      copyToClipboard(msg, 'Đã sao chép tin nhắn đối soát gửi Zalo CTV!');
+    }
+
+    function openCtvFromReceipt() {
+      if (!state.lastReceiptData) return;
+      const d = state.lastReceiptData;
+      closeReceiptModal();
+      openCtvChatModal(d.station.id);
+      const input = document.getElementById('ctv-chat-input');
+      input.value = `Chào CTV ${d.station.ctvName}, mình vừa đặt đơn ${d.orderCode} giao tại ${d.address} (${formatVND(d.total)}). Nhờ bạn kiểm tra giúp mình nhé!`;
+      input.focus();
+    }
+
+    // 11. KÝ GỬI ĐỒ + MÁY TÍNH PHÍ + BẢNG ĐIỀU KHOẢN BẮT BUỘC
+    function updateConsignCalculator() {
+      const orig = parseInt(document.getElementById('consign-orig-price').value, 10) || 0;
+      const sell = parseInt(document.getElementById('consign-price').value, 10) || 0;
+      const fee = Math.round((sell * 0.12) / 1000) * 1000;
+      const net = Math.max(0, sell - fee);
+      const savePct = orig > sell ? Math.round((1 - sell / orig) * 100) : 0;
+
+      document.getElementById('calc-sell').textContent = formatVND(sell);
+      document.getElementById('calc-fee').textContent = '-' + formatVND(fee);
+      document.getElementById('calc-net').textContent = formatVND(net);
+      document.getElementById('calc-save-tip').innerHTML = `Người mua tiết kiệm <strong>${savePct}%</strong> so với giá gốc mới!`;
+    }
+
+    function handleConsignImageSelect(event) {
+      const file = event.target.files && event.target.files[0];
+      const preview = document.getElementById('consign-image-preview');
+      if (!file) {
+        state.pendingConsignImage = null;
+        preview.classList.add('hidden');
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = function (loadEvent) {
+        const dataUrl = loadEvent.target && loadEvent.target.result;
+        if (dataUrl) {
+          state.pendingConsignImage = dataUrl;
+          preview.src = dataUrl;
+          preview.classList.remove('hidden');
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function handleConsignSubmit(event) {
+      event.preventDefault();
+      const name = document.getElementById('consign-name').value.trim();
+      const category = document.getElementById('consign-category').value;
+      const ktx = document.getElementById('consign-ktx').value;
+      const origPrice = parseInt(document.getElementById('consign-orig-price').value, 10);
+      const price = parseInt(document.getElementById('consign-price').value, 10);
+      const condition = parseInt(document.getElementById('consign-condition').value, 10);
+      const handoff = document.getElementById('consign-handoff').value;
+      const desc = document.getElementById('consign-desc').value.trim();
+
+      if (!name || !desc || !origPrice || !price || origPrice <= 0 || price <= 0) {
+        showToast('Vui lòng điền đầy đủ thông tin món đồ hợp lệ trước khi ký gửi!', 'warning');
+        return;
+      }
+
+      state.pendingConsignPayload = {
+        name, category, ktx,
+        origPrice: Math.max(origPrice, price),
+        price, condition, handoff, desc,
+        customImage: state.pendingConsignImage
+      };
+
+      if (!state.currentUser) {
+        openAuthModal({ type: 'submitConsign' });
+        showToast('Vui lòng đăng nhập tài khoản SV để hoàn tất xác nhận điều khoản ký gửi.', 'info');
+        return;
+      }
+
+      openConsignTermsModal(false);
+    }
+
+    function openConsignTermsPreview() {
+      state.pendingConsignPayload = null;
+      openConsignTermsModal(true);
+    }
+
+    function openConsignTermsModal(isPreviewOnly = false) {
+      const summaryEl = document.getElementById('consign-terms-summary');
+      const checkbox = document.getElementById('consign-modal-accept-checkbox');
+      const acceptLabel = document.getElementById('consign-accept-label');
+      const confirmBtn = document.getElementById('consign-modal-confirm-btn');
+      const confirmLabel = document.getElementById('consign-modal-confirm-label');
+
+      checkbox.checked = false;
+
+      if (!isPreviewOnly && state.pendingConsignPayload) {
+        const item = state.pendingConsignPayload;
+        const netReceive = Math.round((item.price * 0.88) / 1000) * 1000;
+        summaryEl.innerHTML = `
+          <div class="font-bold text-ecoGreen text-sm">📦 Tóm tắt món đồ chuẩn bị đăng ký gửi</div>
+          <div class="text-brandBlueDark font-bold">${escapeHtml(item.name)}</div>
+          <div class="flex flex-wrap gap-x-4 gap-y-1 text-slate-600">
+            <span>📍 ${escapeHtml(item.ktx)}</span>
+            <span>✨ Độ mới: ${item.condition}%</span>
+            <span>🏷️ Giá bán: <strong class="text-brandBlueDark">${formatVND(item.price)}</strong></span>
+            <span>💰 Thực nhận (sau phí 12%): <strong class="text-ecoGreen">${formatVND(netReceive)}</strong></span>
+          </div>
+        `;
+        summaryEl.classList.remove('hidden');
+        acceptLabel.classList.remove('hidden');
+        confirmLabel.textContent = 'Chấp nhận & Đăng Ký Gửi Ngay';
+        toggleConsignAcceptState();
+      } else {
+        summaryEl.classList.add('hidden');
+        acceptLabel.classList.add('hidden');
+        confirmLabel.textContent = 'Đã hiểu, quay lại điền phiếu';
+        confirmBtn.disabled = false;
+        confirmBtn.className = 'w-full sm:w-auto px-6 py-2.5 rounded-xl bg-brandBlue hover:bg-brandBlueDark text-white font-bold text-xs transition-colors flex items-center justify-center gap-2 cursor-pointer';
+      }
+
+      const modal = document.getElementById('consign-terms-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      safeCreateIcons();
+    }
+
+    function closeConsignTermsModal() {
+      const modal = document.getElementById('consign-terms-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function toggleConsignAcceptState() {
+      const checkbox = document.getElementById('consign-modal-accept-checkbox');
+      const confirmBtn = document.getElementById('consign-modal-confirm-btn');
+      const acceptLabel = document.getElementById('consign-accept-label');
+
+      if (checkbox.checked) {
+        confirmBtn.disabled = false;
+        confirmBtn.className = 'w-full sm:w-auto px-6 py-2.5 rounded-xl bg-ecoGreen hover:bg-ecoGreenDark text-white font-bold text-xs transition-colors flex items-center justify-center gap-2 cursor-pointer shadow-soft';
+        acceptLabel.classList.remove('border-slate-200');
+        acceptLabel.classList.add('border-ecoGreen', 'bg-ecoSoft/60');
+      } else {
+        confirmBtn.disabled = true;
+        confirmBtn.className = 'w-full sm:w-auto px-6 py-2.5 rounded-xl bg-slate-300 text-slate-500 font-bold text-xs transition-colors flex items-center justify-center gap-2 cursor-not-allowed';
+        acceptLabel.classList.add('border-slate-200');
+        acceptLabel.classList.remove('border-ecoGreen', 'bg-ecoSoft/60');
+      }
+    }
+
+    function confirmAndSubmitConsign() {
+      if (!state.pendingConsignPayload) {
+        closeConsignTermsModal();
+        return;
+      }
+      if (!document.getElementById('consign-modal-accept-checkbox').checked) {
+        showToast('Bạn cần tích chọn chấp nhận Điều khoản Ký gửi trước khi gửi!', 'warning');
+        return;
+      }
+
+      const item = state.pendingConsignPayload;
+      const isTrusted = item.handoff.includes('sảnh KTX');
+      const catSvgMap = { 'giao-trinh': 'books', 'dien-gia-dung': 'fan', 'noi-that': 'desk', 'phuong-tien': 'calc' };
+
+      state.products.unshift({
+        id: Date.now(),
+        category: item.category,
+        svgKey: catSvgMap[item.category] || 'books',
+        imageUrl: CATEGORY_DEFAULT_PHOTOS[item.category] || CATEGORY_DEFAULT_PHOTOS['giao-trinh'],
+        customImage: item.customImage,
+        tag: 'MỚI KÝ GỬI',
+        name: item.name,
+        origPrice: item.origPrice,
+        price: item.price,
+        condition: item.condition,
+        ktx: item.ktx,
+        seller: `${state.currentUser.name} (${state.currentUser.mssv} · ${state.currentUser.school})`,
+        trustLevel: isTrusted ? 'trusted' : 'moderate',
+        sellerScore: isTrusted ? 'Đã xác thực · Gửi kho KTX' : 'Mới đăng · Chờ kiểm định',
+        inspectorNote: `${item.handoff}. Mô tả: "${item.desc}"`,
+        comments: []
+      });
+
+      state.pendingConsignPayload = null;
+      state.pendingConsignImage = null;
+      closeConsignTermsModal();
+
+      document.getElementById('consign-form').reset();
+      document.getElementById('consign-orig-price').value = 300000;
+      document.getElementById('consign-price').value = 180000;
+      document.getElementById('consign-condition').value = 88;
+      if (state.currentUser) document.getElementById('consign-ktx').value = state.currentUser.ktx;
+      document.getElementById('consign-image-preview').classList.add('hidden');
+      document.getElementById('consign-image-preview').removeAttribute('src');
+      updateConsignCalculator();
+      setCategoryFilter('all');
+      showToast(`Đã chấp nhận điều khoản và đăng "${item.name}" lên Sàn giao dịch!`, 'success');
+      document.getElementById('danh-muc-hang-hoa').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // 12. ĐIỀU KHOẢN & 5 CƠ CHẾ BẢO VỆ
+    function setPolicyTab(tabKey) {
+      state.activePolicyTab = tabKey;
+      document.querySelectorAll('.policy-tab').forEach(btn => {
+        if (btn.dataset.policy === tabKey) {
+          btn.classList.add('filter-pill-active');
+          btn.classList.remove('bg-white', 'text-slate-600');
+        } else {
+          btn.classList.remove('filter-pill-active');
+          btn.classList.add('bg-white', 'text-slate-600');
+        }
+      });
+      renderPolicyTabContent();
+    }
+
+    function renderPolicyTabContent() {
+      const box = document.getElementById('policy-content-box');
+      const d = POLICY_DATA[state.activePolicyTab] || POLICY_DATA.terms;
+      box.innerHTML = `
+        <div class="grid md:grid-cols-12 gap-6 items-center">
+          <div class="md:col-span-4 text-center md:text-left md:border-r md:border-slate-100 md:pr-6 space-y-2">
+            <div class="font-display font-extrabold text-4xl sm:text-5xl ${d.color}">${d.metric}</div>
+            <p class="text-xs sm:text-sm text-slate-600 font-medium leading-relaxed">${d.metricLabel}</p>
+          </div>
+          <div class="md:col-span-8 grid sm:grid-cols-2 gap-5">
+            <div class="p-4 rounded-2xl bg-skySoft/65 border border-sky-100 space-y-2.5">
+              <div class="font-display font-bold text-sm text-brandBlue">${d.col1Title}</div>
+              <ul class="space-y-2 text-xs text-slate-700 leading-relaxed">
+                ${d.col1Items.map(li => `<li class="flex items-start gap-2"><span class="text-brandBlue font-bold">•</span><span>${li}</span></li>`).join('')}
+              </ul>
+            </div>
+            <div class="p-4 rounded-2xl bg-ecoSoft/65 border border-emerald-100 space-y-2.5">
+              <div class="font-display font-bold text-sm text-ecoGreenDark">${d.col2Title}</div>
+              <ul class="space-y-2 text-xs text-slate-700 leading-relaxed">
+                ${d.col2Items.map(li => `<li class="flex items-start gap-2"><span class="text-ecoGreen font-bold">✓</span><span>${li}</span></li>`).join('')}
+              </ul>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // 13. BÁO LỖI & 4 ĐIỂM TRỰC CTV KTX + CHAT TRỰC TIẾP
+    function renderTickets() {
+      const list = document.getElementById('ticket-list');
+      document.getElementById('ticket-count').textContent = state.tickets.length;
+      list.innerHTML = state.tickets.map(t => `
+        <div class="p-3.5 rounded-2xl bg-surface border border-slate-200 space-y-1 text-xs">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-extrabold text-brandBlue">${escapeHtml(t.code)}</span>
+            <span class="px-2 py-0.5 rounded-full bg-ecoSoft text-ecoGreen font-bold text-[10px]">Đã tiếp nhận</span>
+          </div>
+          <div class="font-bold text-slate-800">${escapeHtml(t.type)}</div>
+          <p class="text-slate-600 leading-snug">${escapeHtml(t.message)}</p>
+          <div class="flex justify-between text-[11px] text-slate-400 pt-1">
+            <span>Liên hệ: ${escapeHtml(t.contact)}</span>
+            <span>${escapeHtml(t.time)}</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function handleTicketSubmit(e) {
+      e.preventDefault();
+      const type = document.getElementById('ticket-type').value;
+      const contact = maskPhoneNumbers(document.getElementById('ticket-contact').value.trim());
+      const message = document.getElementById('ticket-message').value.trim();
+      if (!contact || !message) return;
+
+      state.tickets.unshift({
+        code: 'TICKET-DHH-' + Math.floor(1050 + Math.random() * 8900),
+        type,
+        contact,
+        message,
+        time: 'Vừa xong'
+      });
+      document.getElementById('ticket-form').reset();
+      renderTickets();
+      showToast('Đã gửi phiếu báo cáo! CTV sẽ phản hồi trong ~30 phút.', 'success');
+    }
+
+    function renderCtvStations() {
+      const grid = document.getElementById('ctv-stations-grid');
+      grid.innerHTML = CTV_STATIONS.map(c => {
+        const msgCount = (state.ctvChats[c.id] || []).length;
+        return `
+          <div class="p-4 rounded-2xl bg-surface border border-slate-200 hover:border-ecoGreen/50 transition-colors space-y-3">
+            <div class="flex items-center gap-3">
+              <div class="relative shrink-0">
+                <div class="w-11 h-11 rounded-2xl ${c.badgeColor} font-display font-extrabold text-sm flex items-center justify-center shadow-sm">${c.initials}</div>
+                <span class="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-emerald-400 border-2 border-white" title="Đang trực"></span>
+              </div>
+              <div class="min-w-0">
+                <div class="font-display font-bold text-sm text-brandBlueDark truncate">${escapeHtml(c.ktx)}</div>
+                <div class="text-[11px] text-slate-500 truncate">${escapeHtml(c.location)}</div>
+                <div class="text-[11px] font-semibold text-ecoGreen">CTV ${escapeHtml(c.ctvName)} • Đang trực</div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" onclick="openCtvChatModal('${c.id}')" class="py-2 rounded-xl bg-ecoGreen hover:bg-ecoGreenDark text-white font-bold text-[11px] flex items-center justify-center gap-1 cursor-pointer transition-colors">
+                <span>💬 Nhắn CTV</span>
+                <span class="px-1.5 py-0.5 rounded-full bg-white/20 text-[10px]">${msgCount}</span>
+              </button>
+              <button type="button" onclick="copyToClipboard('${c.phone.replace(/\s+/g, '')}', 'Đã copy SĐT/Zalo CTV ${c.ctvName}!')" class="py-2 rounded-xl bg-white hover:bg-skySoft text-brandBlue border border-sky-200 font-bold text-[11px] cursor-pointer transition-colors">
+                📞 ${escapeHtml(c.phone)}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openCtvChatModal(ctvId = 'truong-bia') {
+      state.activeCtvId = CTV_STATIONS.some(c => c.id === ctvId) ? ctvId : 'truong-bia';
+      renderCtvChatUI();
+      const modal = document.getElementById('ctv-chat-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      safeCreateIcons();
+    }
+
+    function closeCtvChatModal() {
+      const modal = document.getElementById('ctv-chat-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function renderCtvChatUI() {
+      const station = CTV_STATIONS.find(c => c.id === state.activeCtvId) || CTV_STATIONS[0];
+      document.getElementById('ctv-chat-avatar').textContent = station.initials;
+      document.getElementById('ctv-chat-name').textContent = `CTV ${station.ctvName}`;
+      document.getElementById('ctv-chat-sub').textContent = `Đang trực • ${station.ktx} (${station.hours})`;
+
+      document.getElementById('ctv-switch-bar').innerHTML = CTV_STATIONS.map(c => {
+        const active = c.id === state.activeCtvId;
+        return `<button type="button" onclick="openCtvChatModal('${c.id}')" class="shrink-0 px-3 py-1.5 rounded-full text-[11px] font-bold transition-colors cursor-pointer ${active ? 'bg-brandBlue text-white' : 'bg-white border border-slate-200 text-slate-600 hover:bg-skySoft'}">${escapeHtml(c.ktx.replace('KTX ', ''))}</button>`;
+      }).join('');
+
+      const list = state.ctvChats[station.id] || [];
+      const box = document.getElementById('ctv-chat-messages');
+      box.innerHTML = list.map(m => m.sender === 'user'
+        ? `<div class="flex justify-end"><div class="max-w-[82%] bg-brandBlue text-white rounded-2xl rounded-br-sm px-3.5 py-2.5 text-xs shadow-sm"><div>${escapeHtml(m.text)}</div><div class="text-[9px] text-sky-200 mt-1 text-right">${escapeHtml(m.time)}</div></div></div>`
+        : `<div class="flex justify-start"><div class="max-w-[82%] bg-white border border-emerald-100 text-slate-700 rounded-2xl rounded-bl-sm px-3.5 py-2.5 text-xs shadow-sm"><div class="font-bold text-ecoGreen text-[10px] mb-0.5">CTV ${escapeHtml(station.ctvName)}</div><div>${escapeHtml(m.text)}</div><div class="text-[9px] text-slate-400 mt-1">${escapeHtml(m.time)}</div></div></div>`
+      ).join('');
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function sendQuickCtvMsg(text) {
+      document.getElementById('ctv-chat-input').value = text;
+      sendCtvMessage(text);
+    }
+
+    function handleCtvChatSubmit(e) {
+      e.preventDefault();
+      const input = document.getElementById('ctv-chat-input');
+      const raw = input.value.trim();
+      if (!raw) return;
+      sendCtvMessage(raw);
+    }
+
+    function sendCtvMessage(rawText) {
+      const station = CTV_STATIONS.find(c => c.id === state.activeCtvId) || CTV_STATIONS[0];
+      const safeText = maskPhoneNumbers(rawText);
+      if (safeText !== rawText) {
+        showToast('Hệ thống đã che SĐT cá nhân trong khung chat để bảo mật.', 'warning');
+      }
+      const timeNow = new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
+      state.ctvChats[station.id].push({ sender: 'user', text: safeText, time: timeNow });
+      document.getElementById('ctv-chat-input').value = '';
+      renderCtvChatUI();
+      renderCtvStations();
+
+      // Phản hồi tự động thông minh theo ngữ cảnh tiếng Việt
+      setTimeout(() => {
+        const lower = safeText.toLowerCase();
+        let reply = `Cảm ơn bạn đã nhắn! Mình đã ghi nhận tin nhắn và sẽ kiểm tra hỗ trợ ngay tại ${station.location}.`;
+        if (lower.includes('eco-dhh') || lower.includes('đơn') || lower.includes('giao')) {
+          reply = `Mình đã nhận mã đơn của bạn tại ${station.ktx}! CTV ca trực sẽ test lại sản phẩm và giao tận sảnh trong vòng ~2 giờ nhé.`;
+        } else if (lower.includes('test') || lower.includes('kiểm tra')) {
+          reply = `Bạn hoàn toàn yên tâm nhé! Khi CTV giao tại bàn trực, bạn được cắm điện / lật kiểm tra trực tiếp xong mới thanh toán.`;
+        } else if (lower.includes('ký gửi')) {
+          reply = `Bạn cứ điền phiếu mục "Đăng ký gửi" trên web rồi mang đồ tới ${station.location} (08:00–19:30) để tụi mình chụp ảnh lập biên bản nha!`;
+        } else if (lower.includes('vị trí') || lower.includes('ở đâu')) {
+          reply = `Bàn trực EcoSwap đặt ngay ${station.location} — có biển hiệu xanh lá EcoSwap Campus rất dễ thấy ạ.`;
+        }
+        state.ctvChats[station.id].push({
+          sender: 'ctv',
+          text: reply,
+          time: new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' })
+        });
+        renderCtvChatUI();
+        renderCtvStations();
+      }, 650);
+    }
+
+    function copyCtvChatHistory() {
+      const station = CTV_STATIONS.find(c => c.id === state.activeCtvId) || CTV_STATIONS[0];
+      const text = (state.ctvChats[station.id] || [])
+        .map(m => `[${m.sender === 'ctv' ? 'CTV ' + station.ctvName : 'Bạn'} · ${m.time}] ${m.text}`)
+        .join('\n');
+      copyToClipboard(text, `Đã copy lịch sử chat với CTV ${station.ctvName}!`);
+    }
+
+    // 14. QR CODE, LINK DEMO & TẢI TỆP INDEX.HTML ĐỘC LẬP
+    function getShareUrl() {
+      const isDemo = document.getElementById('share-demo-toggle')?.checked;
+      const base = (window.location.protocol.startsWith('http') && !window.location.href.includes('about:srcdoc'))
+        ? window.location.origin + window.location.pathname
+        : 'https://huuquyen0738.github.io/EcoSwapCampus/';
+      return isDemo ? `${base}?demo=1` : base;
+    }
+
+    function refreshShareQr() {
+      const url = getShareUrl();
+      const input = document.getElementById('share-url-input');
+      const box = document.getElementById('qr-container');
+      if (input) input.value = url;
+      if (!box) return;
+      box.innerHTML = '';
+      try {
+        if (window.QRCode) {
+          new QRCode(box, {
+            text: url,
+            width: 148,
+            height: 148,
+            colorDark: '#154C96',
+            colorLight: '#FFFFFF',
+            correctLevel: QRCode.CorrectLevel.M
+          });
+        } else {
+          box.innerHTML = `<div class="text-xs text-slate-500 text-center p-4">Mở trên trình duyệt có mạng để hiển thị mã QR cho:<br/><strong class="text-brandBlue break-all">${escapeHtml(url)}</strong></div>`;
+        }
+      } catch (err) {
+        box.innerHTML = `<div class="text-xs text-brandBlue text-center p-4 break-all">${escapeHtml(url)}</div>`;
+      }
+    }
+
+    function openShareModal() {
+      refreshShareQr();
+      const modal = document.getElementById('share-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeShareModal() {
+      const modal = document.getElementById('share-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function copyShareLink() {
+      copyToClipboard(getShareUrl(), 'Đã sao chép đường link Demo EcoSwap Campus!');
+    }
+
+    function downloadStandaloneHtml() {
+      try {
+        const clone = document.documentElement.cloneNode(true);
+        // Xóa các thẻ <style> được Tailwind CDN tự bơm lúc chạy để tránh trùng lặp khi mở tệp tải về
+        clone.querySelectorAll('head style').forEach(styleEl => {
+          if (styleEl.textContent && styleEl.textContent.includes('tailwindcss')) {
+            styleEl.remove();
+          }
+        });
+        ['auth-modal', 'detail-modal', 'negotiate-modal', 'receipt-modal', 'share-modal', 'ctv-chat-modal', 'consign-terms-modal', 'photo-lightbox-modal'].forEach(id => {
+          const el = clone.querySelector('#' + id);
+          if (el) { el.classList.add('hidden'); el.classList.remove('flex'); }
+        });
+        ['qr-container', 'detail-modal-body', 'negotiate-body', 'receipt-summary', 'toast-container'].forEach(id => {
+          const el = clone.querySelector('#' + id);
+          if (el) el.innerHTML = '';
+        });
+        const mobileMenu = clone.querySelector('#mobile-menu');
+        if (mobileMenu) mobileMenu.classList.add('hidden');
+        const consignPreview = clone.querySelector('#consign-image-preview');
+        if (consignPreview) {
+          consignPreview.classList.add('hidden');
+          consignPreview.removeAttribute('src');
+        }
+        const cartDrawer = clone.querySelector('#cart-drawer');
+        if (cartDrawer) cartDrawer.classList.add('translate-x-full');
+        const cartBackdrop = clone.querySelector('#cart-backdrop');
+        if (cartBackdrop) cartBackdrop.classList.add('hidden');
+        const welcomeClone = clone.querySelector('#welcome-overlay');
+        if (welcomeClone) welcomeClone.classList.remove('hidden', 'welcome-exit');
+
+        const htmlContent = '<!DOCTYPE html>\n' + clone.outerHTML;
+        const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'index.html';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast('Đã tải tệp index.html sạch thành công!', 'success');
+      } catch (err) {
+        showToast('Không thể tải file lúc này. Bạn có thể bấm nút Download ở góc phải khung Code.', 'warning');
+      }
+    }
+
+    // 15. HIỆU ỨNG CHÀO MỪNG, PHÍM TẮT ESC, MENU MOBILE & KHỞI TẠO
+    let welcomeAutoTimer = null;
+
+    function toggleMobileMenu() {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    }
+
+    function dismissWelcomeOverlay() {
+      if (state.welcomeDismissed) return;
+      state.welcomeDismissed = true;
+      if (welcomeAutoTimer) {
+        clearTimeout(welcomeAutoTimer);
+        welcomeAutoTimer = null;
+      }
+      const overlay = document.getElementById('welcome-overlay');
+      if (!overlay) return;
+      overlay.classList.add('welcome-exit');
+      setTimeout(() => overlay.classList.add('hidden'), 620);
+    }
+
+    function replayWelcomeEffect() {
+      const overlay = document.getElementById('welcome-overlay');
+      if (!overlay) return;
+      state.welcomeDismissed = false;
+      overlay.classList.remove('hidden', 'welcome-exit');
+      // Chạy lại thanh tiến trình
+      const bar = overlay.querySelector('.welcome-progress-bar');
+      if (bar) {
+        bar.style.animation = 'none';
+        void bar.offsetWidth;
+        bar.style.animation = '';
+      }
+      if (welcomeAutoTimer) clearTimeout(welcomeAutoTimer);
+      welcomeAutoTimer = setTimeout(() => dismissWelcomeOverlay(), 3300);
+    }
+
+    function initWelcomeEffect() {
+      const overlay = document.getElementById('welcome-overlay');
+      if (!overlay) return;
+      if (welcomeAutoTimer) clearTimeout(welcomeAutoTimer);
+      welcomeAutoTimer = setTimeout(() => dismissWelcomeOverlay(), 3300);
+    }
+
+    // Hỗ trợ đóng nhanh màn hình chào mừng hoặc bất kỳ modal/drawer nào bằng phím Esc
+    function initGlobalKeyboardHandlers() {
+      document.addEventListener('keydown', (e) => {
+        if (!state.welcomeDismissed && (e.key === 'Escape' || e.key === 'Enter')) {
+          dismissWelcomeOverlay();
+          return;
+        }
+        if (e.key !== 'Escape') return;
+        const modals = [
+          ['photo-lightbox-modal', closePhotoLightbox],
+          ['auth-modal', closeAuthModal],
+          ['ctv-chat-modal', closeCtvChatModal],
+          ['consign-terms-modal', closeConsignTermsModal],
+          ['receipt-modal', closeReceiptModal],
+          ['negotiate-modal', closeNegotiateModal],
+          ['share-modal', closeShareModal],
+          ['detail-modal', closeDetailModal]
+        ];
+        for (const [id, closeFn] of modals) {
+          const el = document.getElementById(id);
+          if (el && !el.classList.contains('hidden')) {
+            closeFn();
+            return;
+          }
+        }
+        const backdrop = document.getElementById('cart-backdrop');
+        if (backdrop && !backdrop.classList.contains('hidden')) {
+          toggleCartDrawer(false);
+        }
+      });
+    }
+
+    function initAnimations() {
+      const revealEls = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08 });
+        revealEls.forEach(el => observer.observe(el));
+      } else {
+        revealEls.forEach(el => el.classList.add('visible'));
+      }
+      setTimeout(() => revealEls.forEach(el => el.classList.add('visible')), 850);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      try {
+        initWelcomeEffect();
+        initGlobalKeyboardHandlers();
+      } catch (err) {
+        console.warn('Lỗi khởi tạo hiệu ứng chào mừng:', err);
+      }
+
+      try {
+        const params = new URLSearchParams(window.location.search);
+        if (params.get('demo') === '1') {
+          state.currentUser = {
+            name: 'Nguyễn Minh Anh',
+            mssv: '23K4080123',
+            phone: '0905678912',
+            email: '23k4080123@hueuni.edu.vn',
+            school: 'ĐH Kinh tế',
+            ktx: 'KTX Trường Bia'
+          };
+        }
+      } catch (err) {
+        console.warn('Không thể đọc tham số URL:', err);
+      }
+
+      [
+        updateAuthUI,
+        renderProducts,
+        updateConsignCalculator,
+        () => setPolicyTab('terms'),
+        renderTickets,
+        renderCtvStations,
+        renderCartDrawer,
+        initAnimations,
+        safeCreateIcons
+      ].forEach(fn => {
+        try { fn(); } catch (err) { console.error('Lỗi khởi chạy thành phần:', err); }
+      });
+    });
+  </script>
+</body>
+</html>
